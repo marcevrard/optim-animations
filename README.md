@@ -5,13 +5,14 @@ Each animation is a standalone web page built with [Plotly](https://plotly.com/j
 
 **Open them at <https://marcevrard.github.io/optim-animations/>.**
 
-The site follows the three modules of the course.
+The pages are grouped by section of the course notes, as below.
+They are also listed [by module of the course](https://marcevrard.github.io/optim-animations/modules.html).
 
 ## Animations
 
-### Module 1: Introduction and background
+### Section 3: Smooth unconstrained optimization
 
-- **[Gradient descent in one dimension](https://marcevrard.github.io/optim-animations/module1/gradient-descent/gradient-descent.html)**
+- **[Gradient descent in one dimension](https://marcevrard.github.io/optim-animations/smooth/gradient-descent/gradient-descent.html)**
 
   This page shows gradient descent, $x_{k+1} = x_k - \alpha f'(x_k)$, on $f(x) = (x - 3)^2 + 4$ and $f(x) = e^x - 2x$.
   Sliders set the step size $\alpha$, the start $x_0$, and the iteration $k$.
@@ -24,51 +25,57 @@ The site follows the three modules of the course.
   A checkbox adds Newton's method, which reaches $x^\star$ in one step on the quadratic and converges quadratically on $e^x - 2x$.
   Add `#quad` or `#exp` to the URL to choose the starting function.
 
-### Module 2: Nonsmooth convexity and duality
-
-- **[Why the LASSO sets weights to zero](https://marcevrard.github.io/optim-animations/module2/lasso-ridge/lasso-ridge.html)**
-
-  Least squares over an $\ell_1$ ball (LASSO) and over an $\ell_2$ ball (ridge regression), whose radius grows.
-  The LASSO solution follows an axis, with a weight exactly at zero, and the ridge solution does not.
-
-- **[Weak and strong duality](https://marcevrard.github.io/optim-animations/module2/dual-function/dual-function.html)**
-
-  As the price $\lambda$ rises, the lowest point of the Lagrangian draws the dual function, a lower bound on the optimal value.
-  At $\lambda^\star = 2$, the bound reaches it.
-
-- **[Norm balls and norm cones](https://marcevrard.github.io/optim-animations/module2/norm-balls/norm-balls.html)**
-
-  The unit ball of $\mathbb{R}^2$ and the norm cone of $\mathbb{R}^3$ for the $\ell_p$ norms, $p$ from $1/2$ to $\infty$, with the dual norm on demand.
-
-- **[Separating hyperplane theorem](https://marcevrard.github.io/optim-animations/module2/separating-hyperplane/separating-hyperplane.html)**
-
-  A hyperplane separates two disjoint convex sets.
-  It can fail to exist when one of them is not convex.
-
-- **[Minimal elements and the production frontier](https://marcevrard.github.io/optim-animations/module2/production-frontier/production-frontier.html)**
-
-  The cheapest production method for every price, on a frontier with or without a dent.
-
-### Module 3: Algorithms for learning
-
-- **[Condition number and step size](https://marcevrard.github.io/optim-animations/module3/condition-number/condition-number.html)**
+- **[Condition number and step size](https://marcevrard.github.io/optim-animations/smooth/condition-number/condition-number.html)**
 
   Gradient descent on $\frac{1}{2}(x_1^2 + \kappa x_2^2)$: it slows down as $\kappa$ grows, zigzags for long steps, and diverges past $2/L$.
   A checkbox adds Nesterov's method.
 
-- **[ISTA and subgradient descent on a LASSO](https://marcevrard.github.io/optim-animations/module3/ista-subgradient/ista-subgradient.html)**
+### Section 4: Linear models
+
+- **[Separating hyperplane theorem](https://marcevrard.github.io/optim-animations/linear/separating-hyperplane/separating-hyperplane.html)**
+
+  A hyperplane separates two disjoint convex sets.
+  It can fail to exist when one of them is not convex.
+
+### Section 6: Sparsity and the LASSO
+
+- **[Why the LASSO sets weights to zero](https://marcevrard.github.io/optim-animations/sparsity/lasso-ridge/lasso-ridge.html)**
+
+  Least squares over an $\ell_1$ ball (LASSO) and over an $\ell_2$ ball (ridge regression), whose radius grows.
+  The LASSO solution follows an axis, with a weight exactly at zero, and the ridge solution does not.
+
+### Section 7: Constraints, duality, and the SVM
+
+- **[Weak and strong duality](https://marcevrard.github.io/optim-animations/duality/dual-function/dual-function.html)**
+
+  As the price $\lambda$ rises, the lowest point of the Lagrangian draws the dual function, a lower bound on the optimal value.
+  At $\lambda^\star = 2$, the bound reaches it.
+
+### Section 8: First-order algorithms for machine learning
+
+- **[ISTA and subgradient descent on a LASSO](https://marcevrard.github.io/optim-animations/algorithms/ista-subgradient/ista-subgradient.html)**
 
   The weights of a LASSO at each iteration.
   ISTA sets some of them exactly to zero, whereas subgradient descent never does.
 
-- **[Training an SVM by dual coordinate ascent](https://marcevrard.github.io/optim-animations/module3/svm-dual-ascent/svm-dual-ascent.html)**
+- **[Training an SVM by dual coordinate ascent](https://marcevrard.github.io/optim-animations/algorithms/svm-dual-ascent/svm-dual-ascent.html)**
 
   Each step updates the multiplier of one example and moves the boundary, until the duality gap is zero.
 
-- **[Stochastic gradient descent](https://marcevrard.github.io/optim-animations/module3/sgd/sgd.html)**
+- **[Stochastic gradient descent](https://marcevrard.github.io/optim-animations/algorithms/sgd/sgd.html)**
 
   SGD and gradient descent for the same number of examples seen.
   The step size, its decay, and the size of the mini-batches control the noise.
+
+### Appendix A: Mathematical background
+
+- **[Norm balls and norm cones](https://marcevrard.github.io/optim-animations/background/norm-balls/norm-balls.html)**
+
+  The unit ball of $\mathbb{R}^2$ and the norm cone of $\mathbb{R}^3$ for the $\ell_p$ norms, $p$ from $1/2$ to $\infty$, with the dual norm on demand.
+
+- **[Minimal elements and the production frontier](https://marcevrard.github.io/optim-animations/background/production-frontier/production-frontier.html)**
+
+  The cheapest production method for every price, on a frontier with or without a dent.
 
 ## Using the pages
 
@@ -82,10 +89,11 @@ The site follows the three modules of the course.
 ## Layout
 
 ```text
-index.html                          landing page, one card per module
+index.html                          home page, by section of the course notes
+modules.html                        the same animations, by module of the course
 plotly.min.js                       Plotly library shared by all pages
-module<N>/index.html                the animations of a module
-module<N>/<animation>/<page>.html   one folder per animation
+<section>/<animation>/<page>.html   one folder per animation
+module<N>/                          redirects from the first addresses of the pages
 ```
 
 ## How the pages are made

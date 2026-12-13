@@ -4,42 +4,123 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Optimization for Machine Learning: interactive animations</title>
-  <!-- Home page of resources/animations/, maintained by hand: one card per
-       module of the course; a module with animations has its folder,
-       moduleN/, with its own index.html. -->
+  <!-- Written by build_index.py: edit its lists, not this file. -->
   <style>
     body {max-width: 680px; margin: 48px auto; padding: 0 20px;
       font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif;
       color: #242424; line-height: 1.5;}
     h1 {font-size: 28px; font-weight: normal; margin-bottom: 4px;}
+    h2 {font-size: 22px; font-weight: normal; margin: 40px 0 4px;}
+    h2 small {display: block; font-size: 15px; color: #777;}
     .lead {color: #555; margin-top: 0;}
-    .card {display: block; margin: 18px 0; padding: 16px 20px;
+    nav {margin: 20px 0; font-size: 16px;}
+    nav a, nav b {display: inline-block; margin-right: 18px; padding-bottom: 2px;}
+    nav a {color: #1f77b4; text-decoration: none;}
+    nav a:hover {text-decoration: underline;}
+    nav b {font-weight: normal; border-bottom: 2px solid #1f77b4;}
+    a.card {display: block; margin: 18px 0; padding: 16px 20px;
       border: 1px solid #ddd; border-left: 6px solid #1f77b4;
       border-radius: 8px; color: inherit; text-decoration: none;}
     a.card:hover {background: #f6f9fc;}
-    .card strong {font-size: 19px; font-weight: normal; color: #1f77b4;}
-    .card span {display: block; color: #555;}
-    .card.empty {border-left-color: #ccc;}
-    .card.empty strong, .card.empty span {color: #999;}
+    a.card strong {display: block; font-size: 19px; font-weight: normal;
+      color: #1f77b4;}
+    a.card em {display: block; font-style: normal; margin: 2px 0 6px;}
+    a.card span {display: block; color: #555;}
+    a.card small {display: block; margin-top: 8px; font-size: 14px; color: #777;}
   </style>
 </head>
 <body>
   <h1>Optimization for Machine Learning: interactive animations</h1>
-  <p class="lead">Interactive animations of a master's course on
-  optimization for machine learning, by module.</p>
-  <a class="card" href="module1/index.html">
-    <strong>Module 1: Introduction and background</strong>
-    <span>Gradient descent in one dimension, and Newton's method.</span>
-  </a>
-  <a class="card" href="module2/index.html">
-    <strong>Module 2: Nonsmooth convexity and duality</strong>
-    <span>The LASSO, the dual function, and convex sets: norm balls and cones,
-    separating hyperplanes, and minimal elements.</span>
-  </a>
-  <a class="card" href="module3/index.html">
-    <strong>Module 3: Algorithms for learning</strong>
-    <span>Condition number, ISTA, dual coordinate ascent for the SVM, and
-    stochastic gradient descent.</span>
-  </a>
+  <p class="lead">Interactive animations of a master's course on optimization
+  for machine learning. Move the sliders or press play; drag the 3D views to
+  turn them.</p>
+  <nav aria-label="Order of the animations">
+    <b>By section of the course notes</b>
+    <a href="modules.html">By module</a>
+  </nav>
+
+  <section id="smooth">
+    <h2><small>Section 3</small>Smooth unconstrained optimization</h2>
+    <a class="card" href="smooth/gradient-descent/gradient-descent.html">
+      <strong>Gradient descent in one dimension</strong>
+      <em><i>x</i><sub><i>k</i>+1</sub> = <i>x</i><sub><i>k</i></sub> − <i>α</i> <i>f</i> ′(<i>x</i><sub><i>k</i></sub>)</em>
+      <span>Choose the step size <i>α</i> and the start <i>x</i><sub>0</sub>, and watch the iterates on the graph of <i>f</i> and their error on a log scale. On (<i>x</i> − 3)<sup>2</sup> + 4, the error is multiplied by |1 − 2<i>α</i>| at each step: the iterates converge, alternate, or diverge. On <i>e</i><sup><i>x</i></sup> − 2<i>x</i>, compare with Newton's method, which converges quadratically.</span>
+      <small>Section 3.1 · module 1</small>
+    </a>
+    <a class="card" href="smooth/condition-number/condition-number.html">
+      <strong>Condition number and step size</strong>
+      <em>(1 − 1/<i>κ</i>)<sup><i>k</i></sup></em>
+      <span>Gradient descent on a quadratic: increase <i>κ</i>, and it slows down. Lengthen the step, and it zigzags, then diverges. Nesterov's method, beyond the exam, can be added.</span>
+      <small>Section 3.3 · module 3</small>
+    </a>
+  </section>
+
+  <section id="linear">
+    <h2><small>Section 4</small>Linear models</h2>
+    <a class="card" href="linear/separating-hyperplane/separating-hyperplane.html">
+      <strong>Separating hyperplane theorem</strong>
+      <em><i>a</i><sup>T</sup><i>x</i> ≤ <i>b</i> on <i>C</i>, <i>a</i><sup>T</sup><i>x</i> ≥ <i>b</i> on <i>D</i></em>
+      <span>Move a set <i>D</i> around a set <i>C</i>: while they are disjoint and convex, a hyperplane separates them. Make <i>C</i> a kidney, and a point in its notch is disjoint from it, yet no hyperplane separates them.</span>
+      <small>Section 4.2.1 · module 2</small>
+    </a>
+  </section>
+
+  <section id="sparsity">
+    <h2><small>Section 6</small>Sparsity and the LASSO</h2>
+    <a class="card" href="sparsity/lasso-ridge/lasso-ridge.html">
+      <strong>Why the LASSO sets weights to zero</strong>
+      <em>‖<i>w</i>‖<sub>1</sub> ≤ <i>t</i> against ‖<i>w</i>‖<sub>2</sub> ≤ <i>t</i></em>
+      <span>Grow the ball and watch where a level set of least squares first touches it. Over the ℓ<sub>1</sub> ball, the solution follows an axis, with a weight exactly at zero. Over the ℓ<sub>2</sub> ball, it does not.</span>
+      <small>Section 6.2 · module 2</small>
+    </a>
+  </section>
+
+  <section id="duality">
+    <h2><small>Section 7</small>Constraints, duality, and the SVM</h2>
+    <a class="card" href="duality/dual-function/dual-function.html">
+      <strong>Weak and strong duality</strong>
+      <em><i>g</i>(<i>λ</i>) ≤ <i>p</i><sup>⋆</sup></em>
+      <span>Raise the price <i>λ</i>: the lowest point of the Lagrangian draws the dual function, a lower bound on the optimal value. At <i>λ</i><sup>⋆</sup> = 2, the bound reaches it.</span>
+      <small>Section 7.3 · module 2</small>
+    </a>
+  </section>
+
+  <section id="algorithms">
+    <h2><small>Section 8</small>First-order algorithms for machine learning</h2>
+    <a class="card" href="algorithms/ista-subgradient/ista-subgradient.html">
+      <strong>ISTA and subgradient descent</strong>
+      <em>½‖<i>Xw</i> − <i>y</i>‖<sup>2</sup> + <i>γ</i>‖<i>w</i>‖<sub>1</sub></em>
+      <span>The ten weights of a LASSO, iteration by iteration. ISTA sets some of them exactly to zero and converges faster. Subgradient steps never land on zero.</span>
+      <small>Section 8.1 · module 3</small>
+    </a>
+    <a class="card" href="algorithms/svm-dual-ascent/svm-dual-ascent.html">
+      <strong>Training an SVM by dual coordinate ascent</strong>
+      <em>One multiplier <i>α<sub>i</sub></i> at a time</em>
+      <span>Each step looks at one example and moves the boundary. The support vectors emerge, and the duality gap tells when the problem is solved.</span>
+      <small>Section 8.4 · module 3</small>
+    </a>
+    <a class="card" href="algorithms/sgd/sgd.html">
+      <strong>Stochastic gradient descent</strong>
+      <em>One example, or all of them</em>
+      <span>For the same number of examples seen, SGD is ahead early. With a constant step size, it then keeps moving around the solution; a decay or larger mini-batches reduce the noise.</span>
+      <small>Section 8.5 · module 3</small>
+    </a>
+  </section>
+
+  <section id="background">
+    <h2><small>Appendix A</small>Mathematical background</h2>
+    <a class="card" href="background/norm-balls/norm-balls.html">
+      <strong>Norm balls and norm cones</strong>
+      <em>{<i>x</i> | ‖<i>x</i>‖<sub><i>p</i></sub> ≤ 1} and {(<i>x</i>, <i>t</i>) | ‖<i>x</i>‖<sub><i>p</i></sub> ≤ <i>t</i>}</em>
+      <span>Run <i>p</i> from 1/2 to ∞ and watch the unit ball of ℝ<sup>2</sup> and the norm cone of ℝ<sup>3</sup>. For <i>p</i> &lt; 1, the formula is not a norm, and both sets lose their convexity. Show the dual norm, 1/<i>p</i> + 1/<i>q</i> = 1: its cone is the dual cone.</span>
+      <small>Appendix A.1 · module 2</small>
+    </a>
+    <a class="card" href="background/production-frontier/production-frontier.html">
+      <strong>Minimal elements and the production frontier</strong>
+      <em>The cheapest method minimizes <i>λ</i><sup>T</sup><i>x</i></em>
+      <span>Efficient production methods are the minimal elements of the production set. Sweep the prices <i>λ</i>: the cheapest method is always efficient, but with a dent in the frontier, some efficient methods are never the cheapest.</span>
+      <small>Beyond the notes · module 2</small>
+    </a>
+  </section>
 </body>
 </html>

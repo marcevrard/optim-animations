@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minimal elements and the production frontier</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:660px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="production-frontier" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("production-frontier")) {                    Plotly.newPlot(                        "production-frontier",                        [{"fill":"toself","fillcolor":"rgba(0, 0, 0, 0.12)","line":{"color":"black","width":1.5},"mode":"lines","x":[],"y":[],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(255, 127, 14, 0.15)","line":{"color":"#ff7f0e","width":1},"mode":"lines","x":[],"y":[],"type":"scatter"},{"marker":{"color":"#2ca02c","size":5},"mode":"markers","x":[],"y":[],"type":"scatter"},{"marker":{"color":"#d62728","size":5},"mode":"markers","x":[],"y":[],"type":"scatter"},{"line":{"color":"black","dash":"dash","width":1.5},"mode":"lines","x":[],"y":[],"type":"scatter"},{"marker":{"color":"black","line":{"color":"white","width":2},"size":12},"mode":"markers","x":[],"y":[],"type":"scatter"},{"marker":{"color":"white","line":{"color":"#ff7f0e","width":2.5},"size":11,"symbol":"square"},"mode":"markers+text","text":["\u003ci\u003ex\u003c\u002fi\u003e"],"textfont":{"color":"#ff7f0e","size":15},"textposition":"top right","x":[],"y":[],"type":"scatter"},{"marker":{"color":"#ff7f0e","line":{"width":2.5},"size":11,"symbol":"circle-open"},"mode":"markers+text","text":["\u003ci\u003ex\u003c\u002fi\u003e\u2032"],"textfont":{"color":"#ff7f0e","size":15},"textposition":"bottom left","x":[],"y":[],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"xaxis":{"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"labor"},"range":[0,1.45]},"yaxis":{"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"fuel"},"range":[0,1.05],"scaleanchor":"x","scaleratio":1},"margin":{"l":70,"r":20,"t":160,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"width":980,"height":660,"showlegend":false,"hovermode":false},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("production-frontier");
+var CFG = {"s0": 0.05, "s1": 1.35, "top": 1.0, "n": 500, "defaults": {"dent": 0.22, "pick": 0.3, "angle": 40}, "angle_min": 2, "angle_max": 88, "play_ms": 120};
+var state = {dent: 0, pick: 0, angle: 0, timer: null};
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row input[type=range] {width: 150px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row input.pick {accent-color: #ff7f0e;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-readout b {font-weight: normal;}\n.anim-readout b.method {color: #ff7f0e;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "\n<h1>Minimal elements and the production frontier</h1>\n<div class=\"anim-row\">\n  <label><span>Dent of the frontier</span> <input type=\"range\" class=\"dent\" min=\"0\" max=\"0.3\"\n    step=\"0.01\"><output class=\"dent-out\"></output></label>\n  <label><span>Method <i>x</i> on the frontier</span> <input type=\"range\" class=\"pick\" min=\"0\" max=\"1\"\n    step=\"0.002\"></label>\n  <button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\"\n    aria-label=\"Default parameters\">↺</button>\n</div>\n<div class=\"anim-row\">\n  <label><span>Prices <i>λ</i>: direction</span> <input type=\"range\" class=\"angle\" min=\"2\"\n    max=\"88\" step=\"1\"><output class=\"angle-out\"></output></label>\n  <button type=\"button\" class=\"anim-btn play\" title=\"Sweep the prices\"\n    aria-label=\"Sweep the prices\">▶</button>\n</div>\n<div class=\"anim-readout\" aria-live=\"polite\"></div>\n";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "<i>P</i>: the resource vectors (labor, fuel) of all the production methods. Efficient methods are the minimal elements of <i>P</i> for <i>K</i> = <b>R</b><sup>2</sup><sub>+</sub>: green ones minimize the cost <i>λ</i><sup>T</sup><i>x</i> at some prices <i>λ</i> ≻ 0 (dashed: the least cost), red ones at none.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var dentIn = $("dent"), pickIn = $("pick"), angleIn = $("angle"), play = $("play");
+var readout = header.querySelector(".anim-readout");
+
+// The frontier: labor s and fuel g(s)
+function frontier(dent) {
+  var s = [], g = [];
+  for (var j = 0; j < CFG.n; j++) {
+    var sj = CFG.s0 + (CFG.s1 - CFG.s0) * j / (CFG.n - 1), d = (sj - 0.62) / 0.11;
+    s.push(sj);
+    g.push(0.08 + 1.1 * Math.exp(-6 * sj) + dent * Math.exp(-d * d) - 0.04 * sj);
+  }
+  return [s, g];
+}
+// The efficient points (below every point on their left), and the points on
+// the lower convex hull of the frontier
+function analyse(dent) {
+  var f = frontier(dent), s = f[0], g = f[1], efficient = [], onHull = [], lowest = Infinity;
+  for (var j = 0; j < CFG.n; j++) {
+    efficient.push(g[j] < lowest - 1e-12);
+    lowest = Math.min(lowest, g[j]);
+    onHull.push(false);
+  }
+  var H = [];
+  for (j = 0; j < CFG.n; j++) {
+    while (H.length >= 2) {
+      var a = H[H.length - 2], b = H[H.length - 1];
+      if ((s[b] - s[a]) * (g[j] - g[a]) - (g[b] - g[a]) * (s[j] - s[a]) <= 0) { H.pop(); } else { break; }
+    }
+    H.push(j);
+  }
+  H.forEach(function (k) { onHull[k] = true; });
+  return {s: s, g: g, efficient: efficient, onHull: onHull};
+}
+// The method of least cost at prices at the angle (degrees)
+function cheapest(r, degrees) {
+  var c = Math.cos(degrees * Math.PI / 180), d = Math.sin(degrees * Math.PI / 180);
+  var best = 0;
+  for (var j = 1; j < CFG.n; j++) {
+    if (c * r.s[j] + d * r.g[j] < c * r.s[best] + d * r.g[best]) { best = j; }
+  }
+  return best;
+}
+// A number with d decimals and a minus sign
+function fmt(v, d) { return v.toFixed(d).replace("-", "−"); }
+function pt(r, j) { return "(" + fmt(r.s[j], 2) + ", " + fmt(r.g[j], 2) + ")"; }
+
+function redraw() {
+  var r = analyse(state.dent), n = CFG.n;
+  var green = [[], []], red = [[], []], nRed = 0;
+  for (var j = 0; j < n; j++) {
+    if (!r.efficient[j]) { continue; }
+    var into = r.onHull[j] ? green : red;
+    into[0].push(r.s[j]);
+    into[1].push(r.g[j]);
+    if (!r.onHull[j]) { nRed += 1; }
+  }
+  var P = [r.s.concat([CFG.s1, CFG.s0, CFG.s0]), r.g.concat([CFG.top, CFG.top, r.g[0]])];
+  // The cheapest method, and the line of least cost through it
+  var k = cheapest(r, state.angle), rad = state.angle * Math.PI / 180;
+  var lam = [Math.cos(rad), Math.sin(rad)], t = [-lam[1], lam[0]];
+  var x = [r.s[k], r.g[k]];
+  var line = [[x[0] - 3 * t[0], x[0] + 3 * t[0]], [x[1] - 3 * t[1], x[1] + 3 * t[1]]];
+  // The method x, its cone x − K, and a method that uses less of both
+  var m = Math.round(state.pick * (n - 1)), xm = [r.s[m], r.g[m]];
+  var cone = [[xm[0], xm[0] - 5, xm[0] - 5, xm[0], xm[0]], [xm[1], xm[1], xm[1] - 5, xm[1] - 5, xm[1]]];
+  var better = null;
+  if (!r.efficient[m]) {
+    better = 0;
+    for (j = 1; j < m; j++) { if (r.g[j] < r.g[better]) { better = j; } }
+  }
+  Plotly.restyle(gd, {
+    x: [P[0], cone[0], green[0], red[0], line[0], [x[0]], [xm[0]], better === null ? [] : [r.s[better]]],
+    y: [P[1], cone[1], green[1], red[1], line[1], [x[1]], [xm[1]], better === null ? [] : [r.g[better]]]
+  }, [0, 1, 2, 3, 4, 5, 6, 7]);
+  var tip = [x[0] + 0.22 * lam[0], x[1] + 0.22 * lam[1]];
+  Plotly.relayout(gd, {annotations: [
+    {x: tip[0], y: tip[1], ax: x[0], ay: x[1], xref: "x", yref: "y", axref: "x", ayref: "y",
+     showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 1.8, arrowcolor: "#1f77b4", text: ""},
+    {x: tip[0] + 0.05 * lam[0], y: tip[1] + 0.05 * lam[1], xref: "x", yref: "y",
+     text: "<i>λ</i>", showarrow: false, font: {size: 16, color: "#1f77b4"}}
+  ]});
+
+  // Readout: the cheapest method, the method x, the red methods
+  var cost = lam[0] * x[0] + lam[1] * x[1], status;
+  if (r.efficient[m]) {
+    status = r.onHull[m]
+      ? "efficient, and the cheapest at some prices (green)."
+      : "efficient: (<i>x</i> − <i>K</i>) ∩ <i>P</i> = {<i>x</i>}, but the cheapest at no prices (red).";
+  } else {
+    status = "not efficient: <i>x</i>′ = " + pt(r, better) +
+      " in <i>x</i> − <i>K</i> uses less labor and less fuel.";
+  }
+  var regime = nRed > 0
+    ? "<span class='anim-regime warn'>The dent makes <i>P</i> nonconvex: " + nRed +
+      " efficient methods (red) are the cheapest at no prices.</span>"
+    : "<span class='anim-regime ok'>Without a dent, <i>P</i> is convex: every efficient " +
+      "method is the cheapest at some prices <i>λ</i> ≻ 0.</span>";
+  readout.innerHTML =
+    "<span><b>Prices</b> <i>λ</i> = (" + fmt(lam[0], 2) + ", " + fmt(lam[1], 2) +
+    "): the cheapest method is " + pt(r, k) + ", at cost <i>λ</i><sup>T</sup><i>x</i> = " +
+    fmt(cost, 3) + ".</span>" +
+    "<span><b class='method'>Method</b> <i>x</i> = " + pt(r, m) + ": " + status + "</span>" + regime;
+  $("dent-out").textContent = fmt(state.dent, 2);
+  $("angle-out").textContent = state.angle + "°";
+}
+
+function set(values) {
+  ["dent", "pick", "angle"].forEach(function (k) {
+    if (k in values) { state[k] = values[k]; }
+  });
+  dentIn.value = state.dent;
+  pickIn.value = state.pick;
+  angleIn.value = state.angle;
+  redraw();
+}
+function stop() {
+  if (state.timer !== null) { clearInterval(state.timer); state.timer = null; }
+  play.textContent = "▶";
+  play.title = "Sweep the prices";
+}
+play.addEventListener("click", function () {
+  if (state.timer !== null) { stop(); return; }
+  set({angle: state.angle >= CFG.angle_max ? CFG.angle_min : state.angle});
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  state.timer = setInterval(function () {
+    set({angle: state.angle + 1});
+    if (state.angle >= CFG.angle_max) { stop(); }
+  }, CFG.play_ms);
+});
+dentIn.addEventListener("input", function () { set({dent: Number(dentIn.value)}); });
+pickIn.addEventListener("input", function () { set({pick: Number(pickIn.value)}); });
+angleIn.addEventListener("input", function () { stop(); set({angle: Number(angleIn.value)}); });
+$("reset").addEventListener("click", function () { stop(); set(CFG.defaults); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centred
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 660, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 660 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+
+set(CFG.defaults);
+
+                        })                };            </script>        </div>
+</body>
+</html>

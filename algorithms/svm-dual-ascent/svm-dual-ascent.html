@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training an SVM by dual coordinate ascent</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:640px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="svm-dual-ascent" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("svm-dual-ascent")) {                    Plotly.newPlot(                        "svm-dual-ascent",                        [{"line":{"color":"black","dash":"dash","width":1.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"black","dash":"solid","width":2.5},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#ff7f0e","size":7,"symbol":"square"},"mode":"markers","x":{"dtype":"f8","bdata":"WDm0yHa+n7+cxCCwcmgDQFTjpZvEIPg\u002fUrgehetRCEBKDAIrhxbRP1CNl24Sg+A\u002fwcqhRbbz7T9vEoPAyqHlPxKDwMqhRfo\u002feekmMQisfL+oxks3iUHoPwrXo3A9Cse\u002f"},"y":{"dtype":"f8","bdata":"ukkMAiuH\u002fD8MAiuHFtnwP7TIdr6fGvc\u002fjZduEoPA8D9kO99PjZf6P1CNl24Sg9g\u002fsHJoke18479WDi2yne8FQOf7qfHSTQVAN4lBYOXQBkBQjZduEoMEQF66SQwCK\u002fE\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#1f77b4","size":7,"symbol":"circle"},"mode":"markers","x":{"dtype":"f8","bdata":"arx0kxgEpj+e76fGSzcDwFYOLbKd7\u002fm\u002f2\u002fl+arx047\u002fjpZvEILDCv+Olm8QgsADAL90kBoGV7z+e76fGSzf3v3sUrkfhev6\u002f7FG4HoXroT8fhetRuB7Fv166SQwCK+e\u002f"},"y":{"dtype":"f8","bdata":"EFg5tMh21r+uR+F6FK7xv3WTGARWDgjA5dAi2\u002fl++r+JQWDl0CL\u002fv9v5fmq8dP2\u002fsp3vp8ZLA8BU46WbxCDwv0oMAiuHFtk\u002f+FPjpZvE4L9vEoPAyqHFPxfZzvdT492\u002f"},"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#d62728","size":30,"symbol":"circle-open","line":{"width":2.5}},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#2ca02c","dash":"solid","width":2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"marker":{"color":"#2ca02c","size":10,"symbol":"circle"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"xaxis":{"anchor":"y","domain":[0.0,0.49500000000000005],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e1\u003c\u002fsub\u003e"},"range":[-3.6,3.6],"constrain":"domain"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e2\u003c\u002fsub\u003e"},"range":[-3.2,3.2],"scaleanchor":"x","scaleratio":1,"constrain":"domain"},"xaxis2":{"anchor":"y2","domain":[0.5950000000000001,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"Step (24 steps make an epoch)"},"range":[0,288],"dtick":48},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"type":"log","range":[-8,2],"dtick":2,"exponentformat":"power"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Classifier","x":0.24750000000000003,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Duality gap (10\u003csup\u003e\u22128\u003c\u002fsup\u003e or less at the bottom)","x":0.7975000000000001,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"margin":{"l":70,"r":20,"t":190,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"legend":{"x":0.99,"xanchor":"right","y":0.99,"yanchor":"top","bgcolor":"rgba(255, 255, 255, 0.85)"},"width":980,"height":640,"showlegend":false,"hovermode":false},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("svm-dual-ascent");
+var CFG = {"X": [[-0.031, 1.783, 1.0], [0.043, -0.351, 1.0], [2.426, 1.053, 1.0], [-2.402, -1.105, 1.0], [1.508, 1.444, 1.0], [-1.621, -3.007, 1.0], [3.04, 1.047, 1.0], [-0.608, -1.656, 1.0], [0.267, 1.662, 1.0], [-0.146, -1.946, 1.0], [0.516, 0.383, 1.0], [-2.086, -1.841, 1.0], [0.936, -0.609, 1.0], [0.987, -2.412, 1.0], [0.676, 2.742, 1.0], [-1.451, -1.008, 1.0], [1.642, 2.663, 1.0], [-1.905, 0.392, 1.0], [-0.007, 2.852, 1.0], [0.035, -0.524, 1.0], [0.758, 2.564, 1.0], [-0.165, 0.169, 1.0], [-0.18, 1.073, 1.0], [-0.724, -0.467, 1.0]], "y": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], "steps": 288, "sliders": ["k"]}, DEFAULTS = {"C": 0.5, "k": 288};
+var state = {}, timer = null;
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row select {height: 26px; padding: 0 8px; font: inherit;\n  border: 1px solid #b8b8b8; border-radius: 6px; background: white; cursor: pointer;}\n.anim-row input[type=range] {width: 120px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row input[type=range].k {width: 220px;}\n.anim-row input[type=checkbox] {accent-color: #1f77b4; cursor: pointer;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-regime.bad {background: #fbe3e3;}\n.anim-regime.info {background: #e8f1f8;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "<h1>Training an SVM by dual coordinate ascent</h1><div class=\"anim-row\"><label><span>Cost of the violations <i>C</i> =</span> <select class=\"C\"><option value=\"0.1\">0.1</option><option value=\"0.5\">0.5</option><option value=\"2\">2</option></select></label><span>One multiplier <i>α<sub>i</sub></i> at a time, and no step size</span></div><div class=\"anim-row\"><label><span>Step</span> <input type=\"range\" class=\"k\" min=\"0\" max=\"288\" step=\"1\"><output class=\"k-out\"></output></label><button type=\"button\" class=\"anim-btn play\" title=\"Play\" aria-label=\"Play\">▶</button><button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\" aria-label=\"Default parameters\">↺</button></div><div class=\"anim-readout\" aria-live=\"polite\"></div>";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "The circle marks the current example. The size of a point shows its multiplier <i>α<sub>i</sub></i>: the small points have <i>α<sub>i</sub></i> = 0, and play no role in the classifier. Dashed: the margins.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var play = $("play"), readout = $("anim-readout");
+
+// A number with d decimals, a minus sign, and no "-0"
+function fmt(v, d) {
+  var s = v.toFixed(d);
+  if (Number(s) === 0) { s = (0).toFixed(d); }
+  return s.replace("-", "−");
+}
+// A small positive number, as 1.2 × 10^−5
+function sci(v) {
+  if (v === 0) { return "0"; }
+  if (v >= 0.01 && v < 1000) { return fmt(v, v < 1 ? 3 : 2); }
+  var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+  if (Number(m.toFixed(1)) >= 10) { m /= 10; e += 1; }
+  return m.toFixed(1) + " × 10<sup>" + fmt(e, 0) + "</sup>";
+}
+function range(n) { var r = []; for (var j = 0; j <= n; j++) { r.push(j); } return r; }
+// Values to draw on a log scale: null below the floor, or after an overflow
+function positive(values, floor) {
+  return values.map(function (v) { return v > floor && isFinite(v) ? v : null; });
+}
+function span(html) { return "<span>" + html + "</span>"; }
+// A sentence on a colored background: "ok", "info", "warn", or "bad"
+function regime(kind, html) {
+  return "<span class='anim-regime " + kind + "'>" + html + "</span>";
+}
+// How the value of a control is written; a page can add its own
+var show = {};
+
+var X = CFG.X, Y = CFG.y, N = X.length, K_MAX = CFG.steps, states;
+function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function gap(alpha, w) {
+  var hinge = 0, sum = 0;
+  for (var i = 0; i < N; i++) {
+    hinge += Math.max(0, 1 - Y[i] * dot(X[i], w));
+    sum += alpha[i];
+  }
+  return dot(w, w) + state.C * hinge - sum;
+}
+function compute() {
+  var alpha = Y.map(function () { return 0; }), w = [0, 0, 0];
+  states = [{alpha: alpha, w: w, gap: gap(alpha, w), i: -1}];
+  for (var k = 0; k < K_MAX; k++) {
+    var i = k % N, margin = Y[i] * dot(X[i], w), old = alpha[i];
+    var now = Math.min(Math.max(old + (1 - margin) / dot(X[i], X[i]), 0), state.C);
+    alpha = alpha.slice();
+    alpha[i] = now;
+    w = w.map(function (v, j) { return v + (now - old) * Y[i] * X[i][j]; });
+    states.push({alpha: alpha, w: w, gap: gap(alpha, w), i: i, margin: margin, old: old});
+  }
+}
+// The line wᵀx = v (x with a constant feature), long enough for the panel
+function level(w, v) {
+  var n2 = w[0] * w[0] + w[1] * w[1];
+  if (n2 < 1e-12) { return [[null, null], [null, null]]; }
+  var s = (v - w[2]) / n2, r = 12 / Math.sqrt(n2);
+  return [[s * w[0] - r * w[1], s * w[0] + r * w[1]], [s * w[1] + r * w[0], s * w[1] - r * w[0]]];
+}
+// Play stops once the gap is at the bottom of its scale
+function done() { return states[state.k].gap <= 1e-8; }
+function shown(g) { return Math.max(g, 1e-8); }
+function redraw() {
+  var k = state.k, s = states[k], C = state.C;
+  var up = level(s.w, 1), down = level(s.w, -1), mid = level(s.w, 0);
+  var here = s.i < 0 ? [[], []] : [[X[s.i][0]], [X[s.i][1]]];
+  Plotly.restyle(gd, {
+    x: [up[0].concat([null], down[0]), mid[0], here[0], range(k), [k]],
+    y: [up[1].concat([null], down[1]), mid[1], here[1],
+        states.slice(0, k + 1).map(function (t) { return shown(t.gap); }), [shown(s.gap)]]
+  }, [0, 1, 4, 5, 6]);
+  // The size of a point: 6 px for αᵢ = 0, 20 px for αᵢ = C
+  var sizes = [1, -1].map(function (sign) {
+    return s.alpha.filter(function (a, i) { return Y[i] === sign; })
+      .map(function (a) { return a === 0 ? 6 : 10 + 10 * a / C; });
+  });
+  Plotly.restyle(gd, {"marker.size": sizes}, [2, 3]);
+  var support = s.alpha.filter(function (a) { return a > 0; }).length;
+  var width = Math.hypot(s.w[0], s.w[1]);
+  var what = "Every multiplier starts at 0.";
+  if (s.i >= 0) {
+    var now = s.alpha[s.i];
+    what = "Example " + (s.i + 1) + " has the margin " + fmt(s.margin, 2) + ": " +
+      "<i>α</i><sub>" + (s.i + 1) + "</sub> " +
+      (Math.abs(now - s.old) < 5e-4 ? "stays at " + fmt(now, 3)
+        : "goes from " + fmt(s.old, 3) + " to " + fmt(now, 3)) +
+      (now === C ? " = <i>C</i>" : "") + ".";
+  }
+  readout.innerHTML = span(what) +
+    span("Duality gap: " + sci(Math.max(0, s.gap))) +
+    (width > 1e-6 ? span("Width between the margins: " + fmt(2 / width, 2)) : "") +
+    (s.gap < 1e-2
+      ? regime("ok", "Solved: " + support + " support vectors out of " + N + " examples.")
+      : regime("info", support + " examples have <i>α<sub>i</sub></i> &gt; 0."));
+}
+
+var names = Object.keys(DEFAULTS), K = {"min": 0, "max": 288, "step": 1, "ms": 100};
+function outputs() {
+  names.forEach(function (name) {
+    // Only the sliders show their value
+    if (CFG.sliders.indexOf(name) < 0) { return; }
+    var text = name in show ? show[name](state[name]) : String(state[name]);
+    $(name + "-out").innerHTML = text.replace("-", "−");
+  });
+}
+function update(name) {
+  if (name !== "k") { compute(); }
+  redraw();
+  outputs();
+}
+function setAll(values) {
+  names.forEach(function (name) {
+    state[name] = values[name];
+    if (typeof values[name] === "boolean") { $(name).checked = values[name]; }
+    else { $(name).value = String(values[name]); }
+  });
+  compute();
+  redraw();
+  outputs();
+}
+function stop() {
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  play.textContent = "▶";
+  play.title = "Play";
+}
+function ended() {
+  return state.k >= K.max - 1e-9 || (typeof done === "function" && done());
+}
+function setK(k) {
+  state.k = k;
+  $("k").value = String(k);
+  update("k");
+}
+play.addEventListener("click", function () {
+  if (timer !== null) { stop(); return; }
+  if (ended()) { setK(K.min); }
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  timer = setInterval(function () {
+    // Rounded, so that the steps do not accumulate errors
+    setK(Math.min(K.max, Math.round((state.k + K.step) * 1e6) / 1e6));
+    if (ended()) { stop(); }
+  }, K.ms);
+});
+names.forEach(function (name) {
+  var box = typeof DEFAULTS[name] === "boolean";
+  var read = function () {
+    if (name === "k") { stop(); }
+    state[name] = box ? $(name).checked : Number($(name).value);
+    update(name);
+  };
+  $(name).addEventListener("input", read);
+  $(name).addEventListener("change", read);
+});
+$("reset").addEventListener("click", function () { stop(); setAll(DEFAULTS); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "SELECT" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centered
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 640, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 640 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+setAll(DEFAULTS);
+
+                        })                };            </script>        </div>
+</body>
+</html>

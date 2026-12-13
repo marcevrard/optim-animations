@@ -1,0 +1,207 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISTA and subgradient descent on a LASSO</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:640px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="ista-subgradient" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ista-subgradient")) {                    Plotly.newPlot(                        "ista-subgradient",                        [{"marker":{"color":"#ff7f0e"},"name":"ISTA","x":[1,2,3,4,5,6,7,8,9,10],"y":[0,0,0,0,0,0,0,0,0,0],"type":"bar","xaxis":"x","yaxis":"y"},{"marker":{"color":"#1f77b4"},"name":"Subgradient descent","x":[1,2,3,4,5,6,7,8,9,10],"y":[0,0,0,0,0,0,0,0,0,0],"type":"bar","xaxis":"x","yaxis":"y"},{"marker":{"color":"black","size":22,"symbol":"line-ew-open"},"mode":"markers","name":"Solution","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#ff7f0e","size":9,"symbol":"circle-open"},"mode":"markers","name":"Exactly zero (ISTA)","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#ff7f0e","dash":"solid","width":2.5},"mode":"lines","showlegend":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"line":{"color":"#1f77b4","dash":"solid","width":2.5},"mode":"lines","showlegend":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"xaxis":{"anchor":"y","domain":[0.0,0.49500000000000005],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"Feature \u003ci\u003ej\u003c\u002fi\u003e"},"range":[0.4,10.6],"dtick":1},"yaxis":{"anchor":"x","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":true,"title":{"text":"\u003ci\u003ew\u003csub\u003ej\u003c\u002fsub\u003e\u003c\u002fi\u003e"},"range":[-2.2,2.9],"zerolinecolor":"#666666"},"xaxis2":{"anchor":"y2","domain":[0.5950000000000001,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"Iteration \u003ci\u003ek\u003c\u002fi\u003e"},"range":[0,100]},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"type":"log","range":[-10,3],"dtick":2,"exponentformat":"power"},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Weights","x":0.24750000000000003,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Best gap so far","x":0.7975000000000001,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"margin":{"l":70,"r":20,"t":190,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"legend":{"x":0.54,"xanchor":"right","y":0.99,"yanchor":"top","bgcolor":"rgba(255, 255, 255, 0.85)"},"width":980,"height":640,"showlegend":true,"hovermode":false,"bargap":0.25},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("ista-subgradient");
+var CFG = {"H": [[38.041987, -2.909614, -7.630291, -0.075247, -2.665046, -1.201068, 6.024418, 1.919132, 1.83335, -3.356864], [-2.909614, 37.845488, 8.610139, -1.733492, -8.159588, 2.923006, -5.589367, 2.413054, 2.23185, -2.77042], [-7.630291, 8.610139, 40.236016, 4.719689, -7.644154, 7.453532, 7.635326, 0.337454, 12.791595, 3.885623], [-0.075247, -1.733492, 4.719689, 37.144014, -3.954694, 1.154577, 0.43818, -7.85889, 9.159626, 2.671568], [-2.665046, -8.159588, -7.644154, -3.954694, 43.050296, -2.72456, -1.764513, -4.08537, -4.822753, -2.636433], [-1.201068, 2.923006, 7.453532, 1.154577, -2.72456, 53.179045, -8.451475, -6.274802, -11.884169, -4.301941], [6.024418, -5.589367, 7.635326, 0.43818, -1.764513, -8.451475, 55.056799, 5.416622, 13.285794, 0.658041], [1.919132, 2.413054, 0.337454, -7.85889, -4.08537, -6.274802, 5.416622, 45.847896, -13.141667, -0.252244], [1.83335, 2.23185, 12.791595, 9.159626, -4.822753, -11.884169, 13.285794, -13.141667, 47.843142, 3.619805], [-3.356864, -2.77042, 3.885623, 2.671568, -2.636433, -4.301941, 0.658041, -0.252244, 3.619805, 48.931505]], "B": [80.528464, -6.098885, -13.296451, -51.891393, -3.506083, -12.869997, 67.611224, 21.977866, 7.031146, -6.313324], "yy": 307.359595, "L": 80.27109, "n": 100, "sliders": ["gamma", "k"]}, DEFAULTS = {"gamma": 12, "k": 100};
+var state = {}, timer = null;
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row select {height: 26px; padding: 0 8px; font: inherit;\n  border: 1px solid #b8b8b8; border-radius: 6px; background: white; cursor: pointer;}\n.anim-row input[type=range] {width: 120px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row input[type=range].k {width: 220px;}\n.anim-row input[type=checkbox] {accent-color: #1f77b4; cursor: pointer;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-regime.bad {background: #fbe3e3;}\n.anim-regime.info {background: #e8f1f8;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "<h1>ISTA and subgradient descent on a LASSO</h1><div class=\"anim-row\"><span>Minimize ½‖<b>Xw</b> − <b>y</b>‖<sup>2</sup> + <i>γ</i>‖<b>w</b>‖<sub>1</sub></span><label><span>Penalty <i>γ</i></span> <input type=\"range\" class=\"gamma\" min=\"0\" max=\"60\" step=\"2\"><output class=\"gamma-out\"></output></label></div><div class=\"anim-row\"><label><span>Iteration <i>k</i></span> <input type=\"range\" class=\"k\" min=\"0\" max=\"100\" step=\"1\"><output class=\"k-out\"></output></label><button type=\"button\" class=\"anim-btn play\" title=\"Play\" aria-label=\"Play\">▶</button><button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\" aria-label=\"Default parameters\">↺</button></div><div class=\"anim-readout\" aria-live=\"polite\"></div>";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "50 examples and 10 features, of which 1, 4, and 7 generate the data. Step sizes: 1/<i>L</i> for ISTA, 1/(<i>L</i>√(<i>k</i> + 1)) for subgradient descent. Black marks: the solution.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var play = $("play"), readout = $("anim-readout");
+
+// A number with d decimals, a minus sign, and no "-0"
+function fmt(v, d) {
+  var s = v.toFixed(d);
+  if (Number(s) === 0) { s = (0).toFixed(d); }
+  return s.replace("-", "−");
+}
+// A small positive number, as 1.2 × 10^−5
+function sci(v) {
+  if (v === 0) { return "0"; }
+  if (v >= 0.01 && v < 1000) { return fmt(v, v < 1 ? 3 : 2); }
+  var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+  if (Number(m.toFixed(1)) >= 10) { m /= 10; e += 1; }
+  return m.toFixed(1) + " × 10<sup>" + fmt(e, 0) + "</sup>";
+}
+function range(n) { var r = []; for (var j = 0; j <= n; j++) { r.push(j); } return r; }
+// Values to draw on a log scale: null below the floor, or after an overflow
+function positive(values, floor) {
+  return values.map(function (v) { return v > floor && isFinite(v) ? v : null; });
+}
+function span(html) { return "<span>" + html + "</span>"; }
+// A sentence on a colored background: "ok", "info", "warn", or "bad"
+function regime(kind, html) {
+  return "<span class='anim-regime " + kind + "'>" + html + "</span>";
+}
+// How the value of a control is written; a page can add its own
+var show = {};
+
+show.gamma = function (v) { return fmt(v, 0); };
+var H = CFG.H, B = CFG.B, D = B.length, L = CFG.L, N = CFG.n, runs, gaps, sol;
+function grad(w) {
+  return H.map(function (row, i) {
+    var s = -B[i];
+    for (var j = 0; j < D; j++) { s += row[j] * w[j]; }
+    return s;
+  });
+}
+function objective(w) {
+  var g = grad(w), s = CFG.yy;
+  // wᵀHw − 2Bᵀw = wᵀ(Hw − B) − Bᵀw
+  for (var j = 0; j < D; j++) { s += w[j] * g[j] - B[j] * w[j]; }
+  s /= 2;
+  for (j = 0; j < D; j++) { s += state.gamma * Math.abs(w[j]); }
+  return s;
+}
+function ista(w) {
+  var g = grad(w), t = state.gamma / L;
+  return w.map(function (v, j) {
+    var u = v - g[j] / L;
+    return Math.abs(u) <= t ? 0 : u - Math.sign(u) * t;
+  });
+}
+function compute() {
+  var zero = B.map(function () { return 0; }), a = [zero], s = [zero];
+  for (var k = 0; k < N; k++) {
+    a.push(ista(a[k]));
+    var w = s[k], g = grad(w);
+    s.push(w.map(function (v, j) {
+      return v - (g[j] + state.gamma * Math.sign(v)) / (L * Math.sqrt(k + 1));
+    }));
+  }
+  runs = [a, s];
+  sol = a[N];
+  for (k = 0; k < 600; k++) { sol = ista(sol); }
+  var low = objective(sol);
+  gaps = runs.map(function (run) {
+    var best = Infinity;
+    return run.map(function (w) { best = Math.min(best, objective(w) - low); return best; });
+  });
+}
+function zeros(w) { return w.filter(function (v) { return v === 0; }).length; }
+function redraw() {
+  var k = state.k, now = runs.map(function (r) { return r[k]; }), at = [];
+  now[0].forEach(function (v, j) { if (v === 0) { at.push(j + 1); } });
+  var features = B.map(function (b, j) { return j + 1; });
+  Plotly.restyle(gd, {
+    x: [features, features, features, at, range(k), range(k)],
+    y: [now[0], now[1], sol, at.map(function () { return 0; }),
+        positive(gaps[0].slice(0, k + 1), 1e-10), positive(gaps[1].slice(0, k + 1), 1e-10)]
+  }, [0, 1, 2, 3, 4, 5]);
+  var found = now[0].every(function (v, j) { return (v === 0) === (sol[j] === 0); });
+  readout.innerHTML =
+    span("Weights exactly equal to zero: " + zeros(now[0]) + " with ISTA, " + zeros(now[1]) +
+      " with subgradient descent, " + zeros(sol) + " at the solution") +
+    span("Gap: " + sci(Math.max(0, gaps[0][k])) + " and " + sci(Math.max(0, gaps[1][k]))) +
+    (k === 0 ? regime("info", "Both methods start from <b>w</b> = 0.")
+      : found && zeros(sol) > 0 ? regime("ok", "ISTA has found the zeros of the solution.")
+      : found ? regime("info", "No weight is zero at the solution.")
+      : regime("warn", "ISTA has not yet found which weights are zero."));
+}
+
+var names = Object.keys(DEFAULTS), K = {"min": 0, "max": 100, "step": 1, "ms": 150};
+function outputs() {
+  names.forEach(function (name) {
+    // Only the sliders show their value
+    if (CFG.sliders.indexOf(name) < 0) { return; }
+    var text = name in show ? show[name](state[name]) : String(state[name]);
+    $(name + "-out").innerHTML = text.replace("-", "−");
+  });
+}
+function update(name) {
+  if (name !== "k") { compute(); }
+  redraw();
+  outputs();
+}
+function setAll(values) {
+  names.forEach(function (name) {
+    state[name] = values[name];
+    if (typeof values[name] === "boolean") { $(name).checked = values[name]; }
+    else { $(name).value = String(values[name]); }
+  });
+  compute();
+  redraw();
+  outputs();
+}
+function stop() {
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  play.textContent = "▶";
+  play.title = "Play";
+}
+function ended() {
+  return state.k >= K.max - 1e-9 || (typeof done === "function" && done());
+}
+function setK(k) {
+  state.k = k;
+  $("k").value = String(k);
+  update("k");
+}
+play.addEventListener("click", function () {
+  if (timer !== null) { stop(); return; }
+  if (ended()) { setK(K.min); }
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  timer = setInterval(function () {
+    // Rounded, so that the steps do not accumulate errors
+    setK(Math.min(K.max, Math.round((state.k + K.step) * 1e6) / 1e6));
+    if (ended()) { stop(); }
+  }, K.ms);
+});
+names.forEach(function (name) {
+  var box = typeof DEFAULTS[name] === "boolean";
+  var read = function () {
+    if (name === "k") { stop(); }
+    state[name] = box ? $(name).checked : Number($(name).value);
+    update(name);
+  };
+  $(name).addEventListener("input", read);
+  $(name).addEventListener("change", read);
+});
+$("reset").addEventListener("click", function () { stop(); setAll(DEFAULTS); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "SELECT" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centered
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 640, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 640 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+setAll(DEFAULTS);
+
+                        })                };            </script>        </div>
+</body>
+</html>
