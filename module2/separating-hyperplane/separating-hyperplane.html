@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Separating hyperplane theorem</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:640px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="separating-hyperplane" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("separating-hyperplane")) {                    Plotly.newPlot(                        "separating-hyperplane",                        [{"fill":"toself","fillcolor":"rgba(31, 119, 180, 0.08)","hoverinfo":"skip","line":{"color":"#1f77b4","dash":"dash","width":1.5},"mode":"lines","x":[],"y":[],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(0, 0, 0, 0.12)","hoverinfo":"skip","line":{"color":"black","width":1.2},"mode":"lines","x":[],"y":[],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(0, 0, 0, 0.12)","hoverinfo":"skip","line":{"color":"black","width":1.2},"mode":"lines","x":[],"y":[],"type":"scatter"},{"marker":{"color":"black","size":10},"mode":"markers","x":[],"y":[],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(31, 119, 180, 0.07)","hoverinfo":"skip","line":{"width":0},"mode":"lines","x":[],"y":[],"type":"scatter"},{"hoverinfo":"skip","line":{"color":"black","width":2},"mode":"lines","x":[],"y":[],"type":"scatter"},{"line":{"color":"#666666","dash":"dot","width":1.5},"marker":{"color":"#666666","size":6},"mode":"lines+markers","x":[],"y":[],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"xaxis":{"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e1\u003c\u002fsub\u003e"},"range":[-2.8,2.8]},"yaxis":{"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e2\u003c\u002fsub\u003e"},"range":[-1.6,1.6],"scaleanchor":"x","scaleratio":1},"margin":{"l":70,"r":20,"t":160,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"width":980,"height":640,"showlegend":false,"hovermode":false},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("separating-hyperplane");
+var CFG = {"c_ellipse": {"center": [-0.7, 0.0], "eig": [0.45, 0.1], "angle": 75}, "c_kidney": {"center": [-0.7, -0.05], "scale": 0.9}, "d_eig": [0.3, 0.12], "n_c": 240, "n_d": 120, "defaults": {"c": "ellipse", "d": "ellipse", "dx": 0.9, "dy": 0.3, "rot": 110}, "dx_min": -2.2, "dx_max": 2.2, "play_step": 0.04, "play_ms": 60};
+var state = {c: "", d: "", dx: 0, dy: 0, rot: 0, timer: null};
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row select {height: 26px; padding: 0 8px; font: inherit;\n  border: 1px solid #b8b8b8; border-radius: 6px; background: white; cursor: pointer;}\n.anim-row input[type=range] {width: 130px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-regime.bad {background: #fbe3e3;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "\n<h1>Separating hyperplane theorem</h1>\n<div class=\"anim-row\">\n  <label><span>Set <i>C</i></span> <select class=\"cset\">\n    <option value=\"ellipse\">an ellipse (convex)</option>\n    <option value=\"kidney\">a kidney (not convex)</option></select></label>\n  <label><span>Set <i>D</i></span> <select class=\"dset\">\n    <option value=\"ellipse\">an ellipse</option>\n    <option value=\"point\">a point</option></select></label>\n  <button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\"\n    aria-label=\"Default parameters\">↺</button>\n</div>\n<div class=\"anim-row\">\n  <label><span><i>D</i>: <i>x</i><sub>1</sub></span> <input type=\"range\" class=\"dx\" min=\"-2.2\" max=\"2.2\"\n    step=\"0.02\"><output class=\"dx-out\"></output></label>\n  <label><span><i>x</i><sub>2</sub></span> <input type=\"range\" class=\"dy\" min=\"-1.2\" max=\"1.2\"\n    step=\"0.02\"><output class=\"dy-out\"></output></label>\n  <label><span>rotation</span> <input type=\"range\" class=\"rot\" min=\"0\" max=\"180\"\n    step=\"5\"><output class=\"rot-out\"></output></label>\n  <button type=\"button\" class=\"anim-btn play\" title=\"Move D across C\"\n    aria-label=\"Move D across C\">▶</button>\n</div>\n<div class=\"anim-readout\" aria-live=\"polite\"></div>\n";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "The hyperplane is the perpendicular bisector of the closest points (dotted) of conv <i>C</i> and <i>D</i>; <i>a</i> points from <i>C</i> to <i>D</i>, and the shaded side is <i>a</i><sup>T</sup><i>x</i> ≤ <i>b</i>.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var cSet = $("cset"), dSet = $("dset"), dxIn = $("dx"), dyIn = $("dy"), rotIn = $("rot");
+var play = $("play"), readout = header.querySelector(".anim-readout");
+
+// Geometry: polygons are arrays of [x, y], counterclockwise
+function ellipse(c, eig, deg, n) {
+  var r = deg * Math.PI / 180, cs = Math.cos(r), sn = Math.sin(r), P = [];
+  for (var j = 0; j < n; j++) {
+    var phi = 2 * Math.PI * j / n;
+    var u = Math.sqrt(eig[0]) * Math.cos(phi), v = Math.sqrt(eig[1]) * Math.sin(phi);
+    P.push([c[0] + cs * u - sn * v, c[1] + sn * u + cs * v]);
+  }
+  return P;
+}
+function kidney(c, scale, n) {
+  var P = [];
+  for (var j = 0; j < n; j++) {
+    var phi = 2 * Math.PI * j / n, x = 1.3 * Math.cos(phi), y = 0.85 * Math.sin(phi);
+    y -= 0.8 * Math.exp(-(x / 0.5) * (x / 0.5)) * Math.max(Math.sin(phi), 0);
+    P.push([c[0] + scale * x, c[1] + scale * y]);
+  }
+  return P;
+}
+// Whether a point is inside a polygon (even-odd rule)
+function inside(P, p) {
+  var odd = false;
+  for (var i = 0, j = P.length - 1; i < P.length; j = i++) {
+    var a = P[i], b = P[j];
+    if ((a[1] > p[1]) !== (b[1] > p[1]) &&
+        p[0] < a[0] + (p[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1])) { odd = !odd; }
+  }
+  return odd;
+}
+function orient(a, b, c) {
+  return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+}
+// Whether the polygon P and the polygon or point Q share a point
+function meet(P, Q) {
+  if (inside(P, Q[0]) || (Q.length > 2 && inside(Q, P[0]))) { return true; }
+  if (Q.length < 3) { return false; }
+  for (var i = 0; i < P.length; i++) {
+    var p = P[i], q = P[(i + 1) % P.length];
+    for (var j = 0; j < Q.length; j++) {
+      var r = Q[j], s = Q[(j + 1) % Q.length];
+      if (orient(r, s, p) * orient(r, s, q) < 0 && orient(p, q, r) * orient(p, q, s) < 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+// The convex hull, counterclockwise (monotone chain)
+function hull(P) {
+  var pts = P.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  function chain(seq) {
+    var out = [];
+    seq.forEach(function (p) {
+      while (out.length >= 2 && orient(out[out.length - 2], out[out.length - 1], p) <= 0) {
+        out.pop();
+      }
+      out.push(p);
+    });
+    return out;
+  }
+  var lower = chain(pts), upper = chain(pts.slice().reverse());
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+// The closest points c in P and d in Q, convex (Q may be a point), and their distance
+function nearest(P, Q) {
+  var best = {dist: Infinity, c: null, d: null};
+  function toEdges(A, points, swap) {
+    points.forEach(function (p) {
+      for (var i = 0; i < A.length; i++) {
+        var a = A[i], b = A[(i + 1) % A.length], ex = b[0] - a[0], ey = b[1] - a[1];
+        var t = ((p[0] - a[0]) * ex + (p[1] - a[1]) * ey) / (ex * ex + ey * ey);
+        t = Math.max(0, Math.min(1, t));
+        var c = [a[0] + t * ex, a[1] + t * ey], dist = Math.hypot(p[0] - c[0], p[1] - c[1]);
+        if (dist < best.dist) { best = swap ? {dist: dist, c: p, d: c} : {dist: dist, c: c, d: p}; }
+      }
+    });
+  }
+  toEdges(P, Q, false);
+  if (Q.length > 2) { toEdges(Q, P, true); }
+  return best;
+}
+function analyse() {
+  var C, H;
+  if (state.c === "ellipse") {
+    C = ellipse(CFG.c_ellipse.center, CFG.c_ellipse.eig, CFG.c_ellipse.angle, CFG.n_c);
+    H = C;
+  } else {
+    C = kidney(CFG.c_kidney.center, CFG.c_kidney.scale, CFG.n_c);
+    H = hull(C);
+  }
+  var D = state.d === "ellipse"
+    ? ellipse([state.dx, state.dy], CFG.d_eig, state.rot, CFG.n_d)
+    : [[state.dx, state.dy]];
+  if (meet(C, D)) { return {status: "meet", C: C, D: D, H: H}; }
+  if (state.c === "kidney" && meet(H, D)) { return {status: "hull", C: C, D: D, H: H}; }
+  var n = nearest(H, D), len = n.dist;
+  var a = [(n.d[0] - n.c[0]) / len, (n.d[1] - n.c[1]) / len];
+  var b = (a[0] * (n.c[0] + n.d[0]) + a[1] * (n.c[1] + n.d[1])) / 2;
+  return {status: "separated", C: C, D: D, H: H, a: a, b: b, c: n.c, d: n.d, gap: len};
+}
+
+function closed(P) { return P.concat([P[0]]); }
+function xs(P) { return P.map(function (p) { return p[0]; }); }
+function ys(P) { return P.map(function (p) { return p[1]; }); }
+// A number with d decimals, a minus sign, and no "-0"
+function fmt(v, d) {
+  var s = v.toFixed(d);
+  if (Number(s) === 0) { s = (0).toFixed(d); }
+  return s.replace("-", "−");
+}
+function centroid(P) {
+  return [xs(P).reduce(function (s, v) { return s + v; }, 0) / P.length,
+          ys(P).reduce(function (s, v) { return s + v; }, 0) / P.length];
+}
+function note(at, text, color, shift) {
+  return {x: at[0], y: at[1], xref: "x", yref: "y", text: text, showarrow: false,
+          font: {size: 16, color: color || "black"}, yshift: shift || 0};
+}
+
+function redraw() {
+  var r = analyse(), kid = state.c === "kidney", point = state.d === "point";
+  var Cc = closed(r.C), Hc = closed(r.H), Dc = point ? [] : closed(r.D);
+  var bad = r.status !== "separated";
+  var dFill = bad ? "rgba(214, 39, 40, 0.3)" : "rgba(0, 0, 0, 0.12)";
+  var side = [[], []], line = [[], []], seg = [[], []], notes = [];
+  var dAt = point ? r.D[0] : [state.dx, state.dy];
+  notes.push(note(kid ? [CFG.c_kidney.center[0], CFG.c_kidney.center[1] - 0.3] : centroid(r.C), "<i>C</i>"));
+  notes.push(note(dAt, "<i>D</i>", "black", point ? 14 : 0));
+  if (r.status === "separated") {
+    var a = r.a, t = [-a[1], a[0]], m = [(r.c[0] + r.d[0]) / 2, (r.c[1] + r.d[1]) / 2];
+    var p1 = [m[0] - 10 * t[0], m[1] - 10 * t[1]], p2 = [m[0] + 10 * t[0], m[1] + 10 * t[1]];
+    line = [[p1[0], p2[0]], [p1[1], p2[1]]];
+    side = [[p1[0], p2[0], p2[0] - 10 * a[0], p1[0] - 10 * a[0], p1[0]],
+            [p1[1], p2[1], p2[1] - 10 * a[1], p1[1] - 10 * a[1], p1[1]]];
+    seg = [[r.c[0], r.d[0]], [r.c[1], r.d[1]]];
+    var tip = [m[0] + 0.5 * a[0], m[1] + 0.5 * a[1]];
+    notes.push({x: tip[0], y: tip[1], ax: m[0], ay: m[1], xref: "x", yref: "y",
+                axref: "x", ayref: "y", showarrow: true, arrowhead: 2, arrowsize: 1.2,
+                arrowwidth: 1.8, arrowcolor: "#1f77b4", text: ""});
+    notes.push(note([tip[0] + 0.12 * a[0], tip[1] + 0.12 * a[1]], "<i>a</i>", "#1f77b4"));
+    var up = t[1] >= 0 ? 1 : -1;
+    notes.push(note([m[0] - 0.75 * a[0] + up * 1.1 * t[0], m[1] - 0.75 * a[1] + up * 1.1 * t[1]],
+                    "<i>a</i><sup>T</sup><i>x</i> ≤ <i>b</i>"));
+    notes.push(note([m[0] + 0.75 * a[0] + up * 1.1 * t[0], m[1] + 0.75 * a[1] + up * 1.1 * t[1]],
+                    "<i>a</i><sup>T</sup><i>x</i> ≥ <i>b</i>"));
+  }
+  Plotly.restyle(gd, {
+    x: [kid ? xs(Hc) : [], xs(Cc), xs(Dc), point ? [r.D[0][0]] : [], side[0], line[0], seg[0]],
+    y: [kid ? ys(Hc) : [], ys(Cc), ys(Dc), point ? [r.D[0][1]] : [], side[1], line[1], seg[1]]
+  }, [0, 1, 2, 3, 4, 5, 6]);
+  // D in red when no hyperplane separates the sets
+  Plotly.restyle(gd, {fillcolor: dFill}, [2]);
+  Plotly.restyle(gd, {"marker.color": bad ? "#d62728" : "black"}, [3]);
+  Plotly.relayout(gd, {annotations: notes});
+
+  // Readout: the hyperplane, or why there is none
+  var text;
+  if (r.status === "meet") {
+    text = "<span class='anim-regime bad'><i>C</i> and <i>D</i> intersect: no hyperplane separates them.</span>";
+  } else if (r.status === "hull") {
+    text = "<span class='anim-regime warn'><i>C</i> and <i>D</i> are disjoint, but <i>D</i> meets " +
+      "the convex hull of <i>C</i> (dashed): no hyperplane separates them, since <i>C</i> is not convex.</span>";
+  } else {
+    text = "<span><i>a</i> = (" + fmt(r.a[0], 2) + ", " + fmt(r.a[1], 2) + "), <i>b</i> = " +
+      fmt(r.b, 2) + ", gap between the sets " + fmt(r.gap, 2) + "</span>" +
+      "<span class='anim-regime ok'>" + (point
+        ? "A point outside a closed convex set is strictly separated from it."
+        : "Disjoint, closed, bounded, convex sets: strictly separated.") +
+      (kid ? " <i>D</i> misses conv <i>C</i>, so the hyperplane also separates <i>C</i> and <i>D</i>." : "") +
+      "</span>";
+  }
+  readout.innerHTML = text;
+  rotIn.disabled = point;
+  $("dx-out").textContent = fmt(state.dx, 2);
+  $("dy-out").textContent = fmt(state.dy, 2);
+  $("rot-out").textContent = state.rot + "°";
+}
+
+function set(values) {
+  ["c", "d", "dx", "dy", "rot"].forEach(function (k) {
+    if (k in values) { state[k] = values[k]; }
+  });
+  cSet.value = state.c;
+  dSet.value = state.d;
+  dxIn.value = state.dx;
+  dyIn.value = state.dy;
+  rotIn.value = state.rot;
+  redraw();
+}
+function stop() {
+  if (state.timer !== null) { clearInterval(state.timer); state.timer = null; }
+  play.textContent = "▶";
+  play.title = "Move D across C";
+}
+play.addEventListener("click", function () {
+  if (state.timer !== null) { stop(); return; }
+  set({dx: CFG.dx_max});
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  state.timer = setInterval(function () {
+    var dx = Math.max(CFG.dx_min, Math.round((state.dx - CFG.play_step) * 100) / 100);
+    set({dx: dx});
+    if (dx <= CFG.dx_min) { stop(); }
+  }, CFG.play_ms);
+});
+cSet.addEventListener("change", function () { set({c: cSet.value}); });
+dSet.addEventListener("change", function () { set({d: dSet.value}); });
+dxIn.addEventListener("input", function () { stop(); set({dx: Number(dxIn.value)}); });
+dyIn.addEventListener("input", function () { stop(); set({dy: Number(dyIn.value)}); });
+rotIn.addEventListener("input", function () { set({rot: Number(rotIn.value)}); });
+$("reset").addEventListener("click", function () { stop(); set(CFG.defaults); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "SELECT" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centred
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 640, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 640 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+
+set(CFG.defaults);
+
+                        })                };            </script>        </div>
+</body>
+</html>
