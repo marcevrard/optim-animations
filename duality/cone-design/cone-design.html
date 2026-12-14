@@ -1,0 +1,472 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design a cone and its normal cone</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:740px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="cone-design" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("cone-design")) {                    Plotly.newPlot(                        "cone-design",                        [{"color":"#1f77b4","flatshading":true,"hoverinfo":"skip","i":{"dtype":"i1","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"j":{"dtype":"i1","bdata":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4\u002fQEFCQ0RFRkdI"},"k":{"dtype":"i1","bdata":"AgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0gB"},"lighting":{"ambient":0.75,"diffuse":0.5,"specular":0.05},"opacity":0.4,"showscale":false,"x":[],"y":[],"z":[],"type":"mesh3d","scene":"scene"},{"color":"#ff7f0e","flatshading":true,"hoverinfo":"skip","i":{"dtype":"i1","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"j":{"dtype":"i1","bdata":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4\u002fQEFCQ0RFRkdI"},"k":{"dtype":"i1","bdata":"AgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0gB"},"lighting":{"ambient":0.75,"diffuse":0.5,"specular":0.05},"opacity":0.4,"showscale":false,"x":[],"y":[],"z":[],"type":"mesh3d","scene":"scene"},{"hoverinfo":"skip","line":{"color":"#1f77b4","width":5},"mode":"lines","x":[],"y":[],"z":[],"type":"scatter3d","scene":"scene"},{"hoverinfo":"skip","line":{"color":"#ff7f0e","width":5},"mode":"lines","x":[],"y":[],"z":[],"type":"scatter3d","scene":"scene"},{"hoverinfo":"skip","line":{"color":"#2ca02c","width":7},"mode":"lines","x":[],"y":[],"z":[],"type":"scatter3d","scene":"scene"},{"hoverinfo":"skip","marker":{"color":"#2ca02c","size":6},"mode":"markers+text","text":["z"],"textfont":{"color":"#2ca02c","size":16},"textposition":"top center","x":[],"y":[],"z":[],"type":"scatter3d","scene":"scene"},{"hoverinfo":"skip","marker":{"color":"black","size":6},"mode":"markers+text","text":["x\u22c6"],"textfont":{"color":"black","size":16},"textposition":"top center","x":[],"y":[],"z":[],"type":"scatter3d","scene":"scene"},{"fill":"toself","fillcolor":"rgba(31, 119, 180, 0.2)","line":{"color":"#1f77b4","dash":"solid","width":2.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"fill":"toself","fillcolor":"rgba(255, 127, 14, 0.2)","line":{"color":"#ff7f0e","dash":"solid","width":2.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#2ca02c","size":11,"symbol":"circle"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"contours":{"coloring":"none","labelfont":{"color":"#666666","size":10},"showlabels":true},"hoverinfo":"skip","line":{"color":"#bbbbbb","width":1},"ncontours":12,"showscale":false,"x":{"dtype":"f8","bdata":"AAAAAAAACMCpa+19qqoGwFeUEoJVVQXAAAAAAAAABMCpa+19qqoCwFeUEoJVVQHAAAAAAAAAAMBS19r7VFX9v64oJQSrqvq\u002fAAAAAAAA+L9S19r7VFX1v64oJQSrqvK\u002fAAAAAAAA8L+jrrX3qarqv11RSghWVeW\u002fAAAAAAAA4L9GXWvvU1XVv3RFKSFYVcW\u002fAAAAAAAAAAB0RSkhWFXFP0Zda+9TVdU\u002fAAAAAAAA4D9dUUoIVlXlP6Outfepquo\u002fAAAAAAAA8D+uKCUEq6ryP1LX2vtUVfU\u002fAAAAAAAA+D+uKCUEq6r6P1LX2vtUVf0\u002fAAAAAAAAAEBXlBKCVVUBQKlr7X2qqgJAAAAAAAAABEBXlBKCVVUFQKlr7X2qqgZAAAAAAAAACEA="},"y":{"dtype":"f8","bdata":"AAAAAAAACMCpa+19qqoGwFeUEoJVVQXAAAAAAAAABMCpa+19qqoCwFeUEoJVVQHAAAAAAAAAAMBS19r7VFX9v64oJQSrqvq\u002fAAAAAAAA+L9S19r7VFX1v64oJQSrqvK\u002fAAAAAAAA8L+jrrX3qarqv11RSghWVeW\u002fAAAAAAAA4L9GXWvvU1XVv3RFKSFYVcW\u002fAAAAAAAAAAB0RSkhWFXFP0Zda+9TVdU\u002fAAAAAAAA4D9dUUoIVlXlP6Outfepquo\u002fAAAAAAAA8D+uKCUEq6ryP1LX2vtUVfU\u002fAAAAAAAA+D+uKCUEq6r6P1LX2vtUVf0\u002fAAAAAAAAAEBXlBKCVVUBQKlr7X2qqgJAAAAAAAAABEBXlBKCVVUFQKlr7X2qqgZAAAAAAAAACEA="},"z":[],"type":"contour","xaxis":"x","yaxis":"y"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"scene":{"domain":{"x":[0.0,0.5152000000000001],"y":[0.0,1.0]},"xaxis":{"title":{"text":"x\u2081"},"range":[-1.7,1.7],"backgroundcolor":"white","gridcolor":"#dddddd","zerolinecolor":"#aaaaaa","showbackground":true},"yaxis":{"title":{"text":"x\u2082"},"range":[-1.7,1.7],"backgroundcolor":"white","gridcolor":"#dddddd","zerolinecolor":"#aaaaaa","showbackground":true},"zaxis":{"title":{"text":"x\u2083"},"range":[-1.7,1.7],"backgroundcolor":"white","gridcolor":"#dddddd","zerolinecolor":"#aaaaaa","showbackground":true},"camera":{"eye":{"x":1.15,"y":-1.6,"z":0.45}},"aspectmode":"cube","dragmode":"turntable"},"xaxis":{"anchor":"y","domain":[0.5952000000000001,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":true,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e1\u003c\u002fsub\u003e"},"constrain":"domain","zerolinecolor":"#bbbbbb","range":[-3,3]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":true,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e2\u003c\u002fsub\u003e"},"scaleanchor":"x","scaleratio":1,"constrain":"domain","zerolinecolor":"#bbbbbb","range":[-3,3]},"annotations":[{"font":{"size":16},"showarrow":false,"text":"\u003cspan style=\"color: #1f77b4\"\u003eThe cone \u003ci\u003eS\u003c\u002fi\u003e\u003c\u002fspan\u003e and \u003cspan style=\"color: #ff7f0e\"\u003eits normal cone \u003ci\u003eN\u003c\u002fi\u003e at the vertex\u003c\u002fspan\u003e","x":0.25760000000000005,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"\u003ci\u003ef\u003c\u002fi\u003e at \u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e3\u003c\u002fsub\u003e = 1, \u003cspan style=\"color: #1f77b4\"\u003e\u003ci\u003eS\u003c\u002fi\u003e there\u003c\u002fspan\u003e, and \u003cspan style=\"color: #ff7f0e\"\u003e\u003ci\u003eN\u003c\u002fi\u003e at \u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e3\u003c\u002fsub\u003e = \u22121\u003c\u002fspan\u003e","x":0.7976000000000001,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"margin":{"l":20,"r":20,"t":292,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"width":980,"height":740,"showlegend":false,"hovermode":false},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("cone-design");
+var CFG = {"ring": 72, "ray": 1.6, "z": 1.3, "far": 40, "grid": 37, "flat": 3, "sliders": ["t", "turn", "k"]}, DEFAULTS = {"form": 0, "m11": 1, "m12": 0, "m21": -0.5, "m22": 1, "m31": -0.5, "m32": -1, "m41": 0, "m42": 0, "b11": 1, "b12": 0, "b22": 2, "p": 1, "t": 1, "turn": 20, "k": 100};
+var state = {}, timer = null;
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row select {height: 26px; padding: 0 8px; font: inherit;\n  border: 1px solid #b8b8b8; border-radius: 6px; background: white; cursor: pointer;}\n.anim-row input[type=range] {width: 120px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row input[type=range].k {width: 220px;}\n.anim-row input[type=checkbox] {accent-color: #1f77b4; cursor: pointer;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-regime.bad {background: #fbe3e3;}\n.anim-regime.info {background: #e8f1f8;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "<h1>Design a cone and its normal cone</h1><div class=\"anim-row\"><label><span>Formula</span> <select class=\"form\"><option value=\"0\">Linear inequalities: Ax ≤ 0</option><option value=\"1\">Generated by vectors: x = Vᵀθ, θ ≥ 0</option><option value=\"2\">Norm cone: ‖(x₁, x₂)‖ₚ ≤ t x₃</option><option value=\"3\">Quadratic form: xᵀQx ≤ 0, x₃ ≥ 0</option><option value=\"4\">Positive semidefinite matrices: X ⪰ 0</option></select></label><label><span>Angle of <b>z</b> with the axis</span> <input type=\"range\" class=\"k\" min=\"0\" max=\"180\" step=\"2\"><output class=\"k-out\"></output></label><button type=\"button\" class=\"anim-btn play\" title=\"Play\" aria-label=\"Play\">▶</button><button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\" aria-label=\"Default parameters\">↺</button></div><div class=\"anim-row tall\"><div class=\"only0 only1 editor\"><span class=\"only0\"><b>A</b> =</span><span class=\"only1\"><b>V</b> =</span><table class=\"matrix\"><tr><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m11\"></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m12\"></td><td><span class=\"only0\">−<i>t</i></span><span class=\"only1\"><i>t</i></span></td></tr><tr><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m21\"></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m22\"></td><td><span class=\"only0\">−<i>t</i></span><span class=\"only1\"><i>t</i></span></td></tr><tr><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m31\"></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m32\"></td><td><span class=\"only0\">−<i>t</i></span><span class=\"only1\"><i>t</i></span></td></tr><tr><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m41\"></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell m42\"></td><td><span class=\"only0\">−<i>t</i></span><span class=\"only1\"><i>t</i></span></td></tr></table></div><div class=\"only3 editor\"><span><b>Q</b> =</span><table class=\"matrix\"><tr><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell b11\"></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell b12\"></td><td>0</td></tr><tr><td><span><i>b</i><sub>12</sub></span></td><td><input type=\"number\" min=\"-5\" max=\"5\" step=\"0.5\" class=\"cell b22\"></td><td>0</td></tr><tr><td>0</td><td>0</td><td><span>−<i>t</i><sup>2</sup></span></td></tr></table></div><div class=\"only4 editor\"><span><b>X</b> =</span><table class=\"matrix\"><tr><td><i>a</i></td><td><i>b</i></td></tr><tr><td><i>b</i></td><td><i>c</i></td></tr></table></div><div class=\"stack\"><div class=\"anim-row\"><span class=\"only0\"><i>S</i> = {<b>x</b> | <i>f</i>(<b>x</b>) ≤ 0}, with <i>f</i>(<b>x</b>) = max<sub><i>i</i></sub> <b>a</b><sub><i>i</i></sub><sup>T</sup><b>x</b></span><span class=\"only1\"><i>S</i> = {<b>x</b> | <i>f</i>(<b>x</b>) ≤ 0}, with <i>f</i>(<b>x</b>) = min<sub><b>θ</b> ≥ 0</sub> ‖<b>x</b> − <b>V</b><sup>T</sup><b>θ</b>‖<sub>2</sub></span><span class=\"only2\"><i>S</i> = {<b>x</b> | <i>f</i>(<b>x</b>) ≤ 0}, with <i>f</i>(<b>x</b>) = ‖(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>)‖<sub><i>p</i></sub> − <i>t</i> <i>x</i><sub>3</sub></span><span class=\"only3\"><i>S</i> = {<b>x</b> | <i>f</i>(<b>x</b>) ≤ 0}, with <i>f</i>(<b>x</b>) = <b>x</b><sup>T</sup><b>Q</b><b>x</b>, and <i>x</i><sub>3</sub> ≥ 0</span><span class=\"only4\"><i>S</i> = {<b>X</b> | <i>f</i>(<b>X</b>) ≤ 0}, with <i>f</i>(<b>X</b>) = −<i>λ</i><sub>min</sub>(<b>X</b>)</span></div><div class=\"anim-row\"><span class=\"only0\"><i>N</i> = {<b>A</b><sup>T</sup><b>λ</b> | <b>λ</b> ≥ 0}, generated by the rows of <b>A</b></span><span class=\"only1\"><i>N</i> = {<b>g</b> | <b>V</b><b>g</b> ≤ 0}</span><span class=\"only2\"><i>N</i> = {<b>g</b> | <i>t</i> ‖(<i>g</i><sub>1</sub>, <i>g</i><sub>2</sub>)‖<sub><i>q</i></sub> ≤ −<i>g</i><sub>3</sub>}, with the dual norm, 1/<i>p</i> + 1/<i>q</i> = 1</span><span class=\"only3\">The block <b>B</b> of <b>Q</b> is symmetric; <i>N</i> = {<b>g</b> | <b>g</b><sup>T</sup><b>x</b> ≤ 0 for all <b>x</b> in <i>S</i>}</span><span class=\"only4\"><i>N</i> = −<i>S</i>, the matrices with no positive eigenvalue</span></div><div class=\"anim-row\"><label class=\"only2\"><span>Norm <i>p</i> =</span> <select class=\"p\"><option value=\"1\">1</option><option value=\"2\">2</option><option value=\"3\">∞</option></select></label><label class=\"only0 only1 only2 only3\"><span><i>t</i></span> <input type=\"range\" class=\"t\" min=\"0.3\" max=\"3\" step=\"0.1\"><output class=\"t-out\"></output></label><label><span>Turn of <b>z</b></span> <input type=\"range\" class=\"turn\" min=\"0\" max=\"360\" step=\"5\"><output class=\"turn-out\"></output></label></div></div></div><div class=\"anim-readout\" aria-live=\"polite\"></div>";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "Right: the gray lines are the level sets of <i>f</i>, and <i>S</i> is where <i>f</i> ≤ 0. The green dot is the direction of <b>z</b>, filled when <b>z</b> points down; it is in the orange section when the vertex is the closest point to <b>z</b>. Drag the 3D view to turn it.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var play = $("play"), readout = $("anim-readout");
+
+// A number with d decimals, a minus sign, and no "-0"
+function fmt(v, d) {
+  var s = v.toFixed(d);
+  if (Number(s) === 0) { s = (0).toFixed(d); }
+  return s.replace("-", "−");
+}
+// A small positive number, as 1.2 × 10^−5
+function sci(v) {
+  if (v === 0) { return "0"; }
+  if (v >= 0.01 && v < 1000) { return fmt(v, v < 1 ? 3 : 2); }
+  var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+  if (Number(m.toFixed(1)) >= 10) { m /= 10; e += 1; }
+  return m.toFixed(1) + " × 10<sup>" + fmt(e, 0) + "</sup>";
+}
+function range(n) { var r = []; for (var j = 0; j <= n; j++) { r.push(j); } return r; }
+// Values to draw on a log scale: null below the floor, or after an overflow
+function positive(values, floor) {
+  return values.map(function (v) { return v > floor && isFinite(v) ? v : null; });
+}
+function span(html) { return "<span>" + html + "</span>"; }
+// A sentence on a colored background: "ok", "info", "warn", or "bad"
+function regime(kind, html) {
+  return "<span class='anim-regime " + kind + "'>" + html + "</span>";
+}
+// How the value of a control is written; a page can add its own
+var show = {};
+
+var TOL = 1e-9, LINEAR = 0, VECTORS = 1, NORM = 2, QUADRATIC = 3, PSD = 4;
+// The design: the rows of A or V, or the block B and t; then the sections
+var rows, quad, shape, solution;
+style.textContent += [0, 1, 2, 3, 4].map(function (i) {
+  return ".form" + [0, 1, 2, 3, 4].filter(function (j) { return j !== i; })
+    .map(function (j) { return i + " .only" + j + ":not(.only" + i + ")"; }).join(", .form") +
+    " {display: none;}";
+}).join("\n") +
+  ".tall {align-items: stretch; gap: 26px; min-height: 104px;}" +
+  ".stack {display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px;}" +
+  ".editor {display: flex; align-items: center; gap: 8px;}" +
+  ".matrix {border-collapse: collapse; border-left: 1.5px solid #242424;" +
+  " border-right: 1.5px solid #242424;}" +
+  ".matrix td {padding: 1px 4px; text-align: right; min-width: 30px;}" +
+  ".cell {width: 50px; font: inherit; text-align: right; border: 1px solid #b8b8b8;" +
+  " border-radius: 4px; padding: 1px 2px;}";
+show.k = show.turn = function (v) { return fmt(v, 0) + "°"; };
+show.t = function (v) { return fmt(v, 1); };
+
+function dot(u, v) { return u.reduce(function (s, e, i) { return s + e * v[i]; }, 0); }
+function scale(u, t) { return u.map(function (e) { return e * t; }); }
+function plus(u, v) { return u.map(function (e, i) { return e + v[i]; }); }
+function minus(u, v) { return u.map(function (e, i) { return e - v[i]; }); }
+function size(v) { return Math.sqrt(dot(v, v)); }
+
+// Linear algebra --------------------------------------------------------------
+// Gaussian elimination, for at most 3 unknowns; null if singular
+function solve(A, b) {
+  var n = b.length, M = A.map(function (r, i) { return r.concat([b[i]]); });
+  for (var c = 0; c < n; c++) {
+    var top = c;
+    for (var r = c + 1; r < n; r++) { if (Math.abs(M[r][c]) > Math.abs(M[top][c])) { top = r; } }
+    if (Math.abs(M[top][c]) < 1e-10) { return null; }
+    var swap = M[c]; M[c] = M[top]; M[top] = swap;
+    for (r = 0; r < n; r++) {
+      if (r === c) { continue; }
+      var q = M[r][c] / M[c][c];
+      M[r] = M[r].map(function (e, j) { return e - q * M[c][j]; });
+    }
+  }
+  return M.map(function (r, i) { return r[n] / r[i]; });
+}
+// The eigenvalues (in increasing order) and unit eigenvectors of [[a, b], [b, c]]
+function eigen(a, b, c) {
+  var m = (a + c) / 2, r = Math.hypot((a - c) / 2, b), u = Math.atan2(2 * b, a - c) / 2;
+  return {values: [m - r, m + r],
+    vectors: [[-Math.sin(u), Math.cos(u)], [Math.cos(u), Math.sin(u)]]};
+}
+var SUBSETS = [[]];
+[1, 2, 3].forEach(function (k) {
+  SUBSETS.slice().filter(function (s) { return s.length === k - 1; }).forEach(function (s) {
+    for (var i = s.length ? s[k - 2] + 1 : 0; i < 4; i++) { SUBSETS.push(s.concat([i])); }
+  });
+});
+// The projection on the cone generated by the rows of G, and their weights:
+// the smallest set of rows that meets the optimality conditions
+function ontoGenerated(G, z) {
+  for (var k = 0; k < SUBSETS.length; k++) {
+    var H = SUBSETS[k].map(function (i) { return G[i]; });
+    var w = H.length === 0 ? [] : solve(
+      H.map(function (u) { return H.map(function (v) { return dot(u, v); }); }),
+      H.map(function (u) { return dot(u, z); }));
+    if (w === null || w.some(function (e) { return e < -TOL; })) { continue; }
+    var x = H.reduce(function (s, u, i) { return plus(s, scale(u, w[i])); }, [0, 0, 0]);
+    var rest = minus(z, x);
+    if (G.every(function (g) { return dot(g, rest) <= 1e-8; })) {
+      var all = G.map(function () { return 0; });
+      SUBSETS[k].forEach(function (i, j) { all[i] = w[j]; });
+      return {x: x, weights: all};
+    }
+  }
+  return null;
+}
+// The projection on the cone of a quadratic form, for a PSD matrix B
+function ontoQuadratic(z) {
+  var c = quad.eigen.values.map(function (e) { return Math.max(e, 0) / (quad.t * quad.t); });
+  var U = quad.eigen.vectors, y = U.map(function (u) { return dot(u, [z[0], z[1]]); }), z3 = z[2];
+  var form = function (v) { return c[0] * v[0] * v[0] + c[1] * v[1] * v[1]; };
+  if (z3 >= Math.sqrt(form(y)) - TOL) { return {x: z, where: "inside"}; }
+  var dual = y.reduce(function (s, v, j) {
+    return s + (c[j] < 1e-12 ? (Math.abs(v) < TOL ? 0 : Infinity) : v * v / c[j]);
+  }, 0);
+  if (z3 < 0 && -z3 >= Math.sqrt(dual) - TOL) { return {x: [0, 0, 0], where: "vertex"}; }
+  if (Math.abs(z3) <= TOL) { z3 = TOL; }
+  var low = z3 > 0 ? 0 : 1, high = z3 > 0 ? 1 : 1e9, m, at = function (m) {
+    return y.map(function (v, j) { return v / (1 + m * c[j]); });
+  };
+  for (var j = 0; j < 200; j++) {
+    m = (low + high) / 2;
+    if ((form(at(m)) * (1 - m) * (1 - m) > z3 * z3) === (z3 > 0)) { low = m; } else { high = m; }
+  }
+  y = at((low + high) / 2);
+  var x = plus(scale(U[0], y[0]), scale(U[1], y[1]));
+  return {x: [x[0], x[1], Math.sqrt(form(y))], where: "boundary"};
+}
+
+// The design ------------------------------------------------------------------
+function cells() {
+  return [1, 2, 3, 4].map(function (i) { return [state["m" + i + "1"], state["m" + i + "2"]]; });
+}
+function convex() { return quad === null || quad.eigen.values[0] >= -TOL; }
+function project(z) {
+  if (quad !== null) { return convex() ? ontoQuadratic(z) : null; }
+  var r = ontoGenerated(rows, z);
+  var count = r.weights.filter(function (w) { return w > TOL; }).length;
+  if (state.form === VECTORS) {
+    return {x: r.x, weights: r.weights, where: ["vertex", "edge", "face", "inside"][count]};
+  }
+  var x = minus(z, r.x);
+  return size(x) < 1e-8 ? {x: [0, 0, 0], weights: r.weights, where: "vertex"}
+    : {x: x, weights: r.weights, where: ["inside", "face", "edge"][count]};
+}
+function func(x) {
+  if (state.form === VECTORS) { return size(minus(x, ontoGenerated(rows, x).x)); }
+  if (state.form === LINEAR) {
+    return Math.max.apply(null, rows.map(function (a) { return dot(a, x); }));
+  }
+  var u = Math.abs(x[0]), v = Math.abs(x[1]);
+  if (state.form === NORM) {
+    return (state.p === 1 ? u + v : state.p === 2 ? Math.hypot(u, v) : Math.max(u, v)) - state.t * x[2];
+  }
+  if (state.form === PSD) { return (Math.hypot(u, v) - x[2]) * Math.SQRT1_2; }
+  return state.b11 * x[0] * x[0] + 2 * state.b12 * x[0] * x[1] + state.b22 * x[1] * x[1] -
+    Math.pow(state.t * x[2], 2);
+}
+// The convex hull of points of the plane, counterclockwise, without the points
+// on its edges; the index of each point is kept
+function hull(points) {
+  var order = points.map(function (p, i) { return {p: p, i: i}; }).sort(function (a, b) {
+    return a.p[0] - b.p[0] || a.p[1] - b.p[1] || a.i - b.i;
+  }).filter(function (a, i, all) {
+    return i === 0 || Math.hypot(a.p[0] - all[i - 1].p[0], a.p[1] - all[i - 1].p[1]) > 1e-12;
+  });
+  if (order.length < 3) { return order; }
+  var half = function (list) {
+    var out = [];
+    list.forEach(function (a) {
+      while (out.length > 1) {
+        var u = out[out.length - 2].p, v = out[out.length - 1].p;
+        if ((v[0] - u[0]) * (a.p[1] - u[1]) - (v[1] - u[1]) * (a.p[0] - u[0]) > 1e-12) { break; }
+        out.pop();
+      }
+      out.push(a);
+    });
+    return out.slice(0, -1);
+  };
+  return half(order).concat(half(order.slice().reverse()));
+}
+// The polygon {u | aᵢᵀu ≤ 1}, inside a large square
+function polygon(points) {
+  var F = CFG.far, out = [[F, F], [-F, F], [-F, -F], [F, -F]];
+  points.forEach(function (a) {
+    var next = [];
+    out.forEach(function (p, i) {
+      var q = out[(i + 1) % out.length], s = dot(a, p) - 1, e = dot(a, q) - 1;
+      if (s <= 0) { next.push(p); }
+      if ((s < 0 && e > 0) || (s > 0 && e < 0)) { next.push(plus(p, scale(minus(q, p), s / (s - e)))); }
+    });
+    out = next;
+  });
+  return out.filter(function (p, i) {
+    return size(minus(p, out[(i + 1) % out.length])) > 1e-9;
+  });
+}
+function compute() {
+  var t = state.t, form = state.form;
+  // The reset button keeps the formula
+  DEFAULTS.form = form;
+  rows = quad = null;
+  if (form === LINEAR || form === VECTORS) {
+    rows = cells().map(function (m) { return [m[0], m[1], form === LINEAR ? -t : t]; });
+  } else if (form === NORM && state.p !== 2) {
+    rows = (state.p === 1 ? [[1, 1], [-1, 1], [-1, -1], [1, -1]] : [[1, 0], [0, 1], [-1, 0], [0, -1]])
+      .map(function (m) { return [m[0], m[1], -t]; });
+  } else {
+    var B = form === QUADRATIC ? [state.b11, state.b12, state.b22] : [1, 0, 1];
+    quad = {t: form === PSD ? 1 : t, B: B, eigen: eigen(B[0], B[1], B[2])};
+  }
+  shape = {round: quad !== null, corners: null};
+  if (rows !== null) {
+    var at = rows.map(function (r) { return [r[0] / t, r[1] / t]; }), corners = hull(at);
+    var inner = corners.map(function (c) { return c.p; }), outer = polygon(inner);
+    shape.corners = corners.map(function (c) { return c.i; }).sort();
+    shape.S = form === VECTORS ? inner : outer;
+    shape.N = form === VECTORS ? outer : inner;
+    // Without 0 inside the hull, the other cone goes below (or above) x₃ = 0
+    shape.open = outer.some(function (p) { return Math.max(Math.abs(p[0]), Math.abs(p[1])) > CFG.far - 1e-6; });
+  } else {
+    var e = quad.eigen, turns = range(CFG.ring - 1).map(function (j) { return 2 * Math.PI * j / CFG.ring; });
+    shape.S = turns.map(function (u) {
+      var d = [Math.cos(u), Math.sin(u)];
+      var q = quad.B[0] * d[0] * d[0] + 2 * quad.B[1] * d[0] * d[1] + quad.B[2] * d[1] * d[1];
+      return scale(d, q * CFG.far * CFG.far <= quad.t * quad.t ? CFG.far : quad.t / Math.sqrt(q));
+    });
+    // B^(1/2) w / t, for w on the unit circle
+    shape.N = convex() ? turns.map(function (u) {
+      return plus(scale(e.vectors[0], Math.sqrt(Math.max(0, e.values[0])) * Math.cos(u) / quad.t),
+        scale(e.vectors[1], Math.sqrt(Math.max(0, e.values[1])) * Math.sin(u) / quad.t));
+    }) : null;
+    shape.open = false;
+  }
+  header.className = "anim-header form" + form;
+  // The level sets of f at x₃ = 1
+  var side = range(CFG.grid - 1).map(function (j) { return -CFG.flat + 2 * CFG.flat * j / (CFG.grid - 1); });
+  var values = side.map(function (v) { return side.map(function (u) {
+    // Rounded: the distance to S is 0 in S, without noise
+    return Math.round(func([u, v, 1]) * 1e6) / 1e6;
+  }); });
+  Plotly.restyle(gd, {z: [values]}, [10]);
+}
+
+// The drawing -----------------------------------------------------------------
+var NONE = [null, null, null];
+function ray(p, height) {
+  return scale([p[0], p[1], height], CFG.ray / Math.hypot(p[0], p[1], height));
+}
+// The vertex 0, then the ring of points where the rays of a cone end; the
+// vertices of the section are among them
+function fan(section, height) {
+  var out = [[0, 0, 0]];
+  if (section === null) { return range(CFG.ring).map(function () { return [0, 0, 0]; }); }
+  var m = section.length, per = Math.floor(CFG.ring / m), more = CFG.ring - m * per;
+  section.forEach(function (p, i) {
+    var q = section[(i + 1) % m], n = per + (i < more ? 1 : 0);
+    for (var j = 0; j < n; j++) { out.push(ray(plus(p, scale(minus(q, p), j / n)), height)); }
+  });
+  return out;
+}
+function edgeLines(section, height) {
+  if (shape.round || section === null) { return [NONE]; }
+  var out = [];
+  section.forEach(function (p) {
+    if (Math.max(Math.abs(p[0]), Math.abs(p[1])) < CFG.far - 1e-6) {
+      out.push([0, 0, 0], ray(p, height), NONE);
+    }
+  });
+  return out.length ? out : [NONE];
+}
+function column(points, j) { return points.map(function (p) { return p[j]; }); }
+function closed(points) { return points === null ? [NONE] : points.concat([points[0]]); }
+function target() {
+  var a = state.k * Math.PI / 180, b = state.turn * Math.PI / 180;
+  return scale([Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)], CFG.z);
+}
+function redraw() {
+  var z = target(), x;
+  solution = project(z);
+  x = solution === null ? NONE : solution.x;
+  var space = [fan(shape.S, 1), fan(shape.N, -1), edgeLines(shape.S, 1), edgeLines(shape.N, -1),
+    solution === null ? [NONE] : [x, z], [z], [x]];
+  Plotly.restyle(gd, {
+    x: space.map(function (p) { return column(p, 0); }),
+    y: space.map(function (p) { return column(p, 1); }),
+    z: space.map(function (p) { return column(p, 2); })
+  }, range(6));
+  // z, brought to the height of the section on its side
+  var h = Math.abs(z[2]), flat = [closed(shape.S), closed(shape.N),
+    h > 1e-6 ? [[z[0] / h, z[1] / h]] : [NONE]];
+  Plotly.restyle(gd, {
+    x: flat.map(function (p) { return column(p, 0); }),
+    y: flat.map(function (p) { return column(p, 1); })
+  }, [7, 8, 9]);
+  Plotly.restyle(gd, {"marker.symbol": z[2] < 0 ? "circle" : "circle-open"}, [9]);
+  write(z);
+}
+
+// The texts -------------------------------------------------------------------
+var X = "<b>x</b><sup>⋆</sup>", WHERE = {
+  vertex: ["ok", "<b>z</b> is in <i>N</i>, so the vertex is the closest point: " + X + " = 0."],
+  edge: ["info", X + " is on an edge of <i>S</i>."],
+  face: ["info", X + " is on a face of <i>S</i>."],
+  boundary: ["info", X + " is on the boundary of <i>S</i>."],
+  inside: ["warn", "<b>z</b> is in <i>S</i>, so " + X + " = <b>z</b>."]
+};
+function tuple(v) { return "(" + v.map(function (e) { return fmt(e, 2); }).join(", ") + ")"; }
+function list(v) {
+  return v.length < 2 ? String(v) : v.slice(0, -1).join(", ") + " and " + v[v.length - 1];
+}
+// What the matrix says about the cone
+function facts() {
+  var form = state.form, used, unused;
+  if (form === LINEAR || form === VECTORS) {
+    used = shape.corners.map(function (i) { return i + 1; });
+    unused = [1, 2, 3, 4].filter(function (i) { return used.indexOf(i) < 0; });
+    var text = (used.length === 1 ? "Row " : "Rows ") + list(used) +
+      (used.length === 1 ? " gives a " : " give the ") + (form === LINEAR
+        ? (used.length === 1 ? "face" : "faces") + " of <i>S</i>, and the edges of <i>N</i>"
+        : (used.length === 1 ? "ray" : "edges") + " of <i>S</i>") +
+      (unused.length ? "; " + (unused.length === 1 ? "row " : "rows ") + list(unused) +
+        (unused.length === 1 ? " changes" : " change") + " nothing." : ".");
+    return text + (shape.open ? " <i>" + (form === LINEAR ? "S" : "N") +
+      "</i> also has points on the other side of <i>x</i><sub>3</sub> = 0, not drawn." : "");
+  }
+  if (form === QUADRATIC) {
+    var e = quad.eigen.values;
+    return "Eigenvalues of <b>B</b>: " + fmt(e[0], 2) + " and " + fmt(e[1], 2) + ". " +
+      (e[0] < -TOL ? "" : e[0] > TOL
+        ? "<b>B</b> is positive definite: the sections of <i>S</i> are ellipses."
+        : "<b>B</b> is PSD but singular: <i>S</i> contains a line.");
+  }
+  if (form === PSD) {
+    var values = function (v) {
+      return [v[2] - Math.hypot(v[0], v[1]), v[2] + Math.hypot(v[0], v[1])]
+        .map(function (l) { return fmt(l * Math.SQRT1_2, 2); }).join(" and ");
+    };
+    return "Eigenvalues of <b>z</b>: " + values(target()) + "; of " + X + ": " + values(solution.x) +
+      ". The negative ones become 0.";
+  }
+  return state.p === 2 ? "The second-order cone, the only one of the three that is round."
+    : "The unit ball of this norm is a polygon, so <i>S</i> has four faces.";
+}
+function write(z) {
+  var html = span("<i>f</i>(<b>z</b>) = " + fmt(func(z), 2));
+  if (solution === null) {
+    html += regime("bad", "<b>B</b> has a negative eigenvalue: <i>S</i> is not convex, " +
+      "and the normal cone is not defined.");
+  } else {
+    var where = WHERE[solution.where];
+    html += span(X + " = " + tuple(solution.x)) + regime(where[0], where[1]);
+    if (state.form === LINEAR) {
+      html += span("<b>z</b> − " + X + " = <b>A</b><sup>T</sup><b>λ</b>, <b>λ</b> = " + tuple(solution.weights));
+    } else if (state.form === VECTORS) {
+      html += span(X + " = <b>V</b><sup>T</sup><b>θ</b>, <b>θ</b> = " + tuple(solution.weights));
+    }
+  }
+  readout.innerHTML = html + span(facts());
+}
+
+var names = Object.keys(DEFAULTS), K = {"min": 0, "max": 180, "step": 2, "ms": 90};
+function outputs() {
+  names.forEach(function (name) {
+    // Only the sliders show their value
+    if (CFG.sliders.indexOf(name) < 0) { return; }
+    var text = name in show ? show[name](state[name]) : String(state[name]);
+    $(name + "-out").innerHTML = text.replace("-", "−");
+  });
+}
+function update(name) {
+  if (name !== "k") { compute(); }
+  redraw();
+  outputs();
+}
+function setAll(values) {
+  names.forEach(function (name) {
+    state[name] = values[name];
+    if (typeof values[name] === "boolean") { $(name).checked = values[name]; }
+    else { $(name).value = String(values[name]); }
+  });
+  compute();
+  redraw();
+  outputs();
+}
+function stop() {
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  play.textContent = "▶";
+  play.title = "Play";
+}
+function ended() {
+  return state.k >= K.max - 1e-9 || (typeof done === "function" && done());
+}
+function setK(k) {
+  state.k = k;
+  $("k").value = String(k);
+  update("k");
+}
+play.addEventListener("click", function () {
+  if (timer !== null) { stop(); return; }
+  if (ended()) { setK(K.min); }
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  timer = setInterval(function () {
+    // Rounded, so that the steps do not accumulate errors
+    setK(Math.min(K.max, Math.round((state.k + K.step) * 1e6) / 1e6));
+    if (ended()) { stop(); }
+  }, K.ms);
+});
+names.forEach(function (name) {
+  var box = typeof DEFAULTS[name] === "boolean";
+  var read = function () {
+    if (name === "k") { stop(); }
+    state[name] = box ? $(name).checked : Number($(name).value);
+    update(name);
+  };
+  $(name).addEventListener("input", read);
+  $(name).addEventListener("change", read);
+});
+$("reset").addEventListener("click", function () { stop(); setAll(DEFAULTS); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "SELECT" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centered
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 740, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 740 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+setAll(DEFAULTS);
+
+                        })                };            </script>        </div>
+</body>
+</html>

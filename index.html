@@ -57,10 +57,10 @@
 
   <section id="linear">
     <h2><small>Section 4</small>Linear models</h2>
-    <a class="card" href="linear/separating-hyperplane/separating-hyperplane.html">
-      <strong>Separating hyperplane theorem</strong>
-      <em><i>a</i><sup>T</sup><i>x</i> ≤ <i>b</i> on <i>C</i>, <i>a</i><sup>T</sup><i>x</i> ≥ <i>b</i> on <i>D</i></em>
-      <span>Move a set <i>D</i> around a set <i>C</i>: while they are disjoint and convex, a hyperplane separates them. Make <i>C</i> a kidney, and a point in its notch is disjoint from it, yet no hyperplane separates them.</span>
+    <a class="card" href="linear/svm-margins/svm-margins.html">
+      <strong>Hard and soft margins of the SVM</strong>
+      <em>½‖<i>w</i>‖<sup>2</sup> + <i>C</i> Σ <i>ξ<sub>i</sub></i></em>
+      <span>Turn <i>w</i> and find the hyperplane with the widest margin. Bring the classes closer until they overlap, and none is left. A second view allows slacks: raise their cost <i>C</i>, and the margin narrows while the violations decrease.</span>
       <small>Section 4.2.1 · module 2</small>
     </a>
   </section>
@@ -77,6 +77,12 @@
 
   <section id="duality">
     <h2><small>Section 7</small>Constraints, duality, and the SVM</h2>
+    <a class="card" href="duality/cone-design/cone-design.html">
+      <strong>Design a cone and its normal cone</strong>
+      <em>−∇<i>f</i>(<i>x</i><sup>⋆</sup>) ∈ <i>N<sub>S</sub></i>(<i>x</i><sup>⋆</sup>)</em>
+      <span>Choose a formula, linear inequalities, generators, a norm, a quadratic form, or positive semidefinite matrices, and edit its matrix: see the cone, its function, and its normal cone. The closest point to <i>z</i> is the vertex when <i>z</i> is in the normal cone.</span>
+      <small>Section 7.1 · module 2</small>
+    </a>
     <a class="card" href="duality/dual-function/dual-function.html">
       <strong>Weak and strong duality</strong>
       <em><i>g</i>(<i>λ</i>) ≤ <i>p</i><sup>⋆</sup></em>

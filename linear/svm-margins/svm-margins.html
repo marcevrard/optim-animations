@@ -1,0 +1,354 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hard and soft margins of the SVM</title>
+    <style>html, body {height: 100%;}</style>
+</head>
+<body>
+    <div style="height:640px; width:980px;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="../../plotly.min.js"></script>                <div id="svm-margins" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("svm-margins")) {                    Plotly.newPlot(                        "svm-margins",                        [{"line":{"color":"black","dash":"dash","width":1.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"black","dash":"solid","width":2.5},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#2ca02c","dash":"solid","width":3},"mode":"lines+markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y","marker":{"angleref":"previous","size":[0,11,0,0,11],"symbol":"arrow"}},{"line":{"color":"#d62728","dash":"solid","width":1.6},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#ff7f0e","size":8,"symbol":"square"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"#1f77b4","size":8,"symbol":"circle"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"black","size":17,"symbol":"circle-open","line":{"width":1.6}},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"marker":{"color":"black","size":11,"symbol":"x-thin","line":{"color":"black","width":1.6}},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"line":{"color":"#2ca02c","dash":"solid","width":2.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"marker":{"color":"#2ca02c","size":10,"symbol":"circle"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"line":{"color":"#d62728","dash":"solid","width":2.2},"mode":"lines","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"marker":{"color":"#d62728","size":10,"symbol":"circle"},"mode":"markers","x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"rgb(36,36,36)"},"error_y":{"color":"rgb(36,36,36)"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"baxis":{"endlinecolor":"rgb(36,36,36)","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"rgb(36,36,36)"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"histogram2d"}],"histogram":[{"marker":{"line":{"color":"white","width":0.6}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"rgb(237,237,237)"},"line":{"color":"white"}},"header":{"fill":{"color":"rgb(217,217,217)"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":1,"tickcolor":"rgb(36,36,36)","ticks":"outside"}},"colorscale":{"diverging":[[0.0,"rgb(103,0,31)"],[0.1,"rgb(178,24,43)"],[0.2,"rgb(214,96,77)"],[0.3,"rgb(244,165,130)"],[0.4,"rgb(253,219,199)"],[0.5,"rgb(247,247,247)"],[0.6,"rgb(209,229,240)"],[0.7,"rgb(146,197,222)"],[0.8,"rgb(67,147,195)"],[0.9,"rgb(33,102,172)"],[1.0,"rgb(5,48,97)"]],"sequential":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"sequentialminus":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]]},"colorway":["#1F77B4","#FF7F0E","#2CA02C","#D62728","#9467BD","#8C564B","#E377C2","#7F7F7F","#BCBD22","#17BECF"],"font":{"color":"rgb(36,36,36)"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","radialaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"zaxis":{"backgroundcolor":"white","gridcolor":"rgb(232,232,232)","gridwidth":2,"linecolor":"rgb(36,36,36)","showbackground":true,"showgrid":false,"showline":true,"ticks":"outside","zeroline":false,"zerolinecolor":"rgb(36,36,36)"}},"shapedefaults":{"fillcolor":"black","line":{"width":0},"opacity":0.3},"ternary":{"aaxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"baxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"},"bgcolor":"white","caxis":{"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside"}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"},"yaxis":{"automargin":true,"gridcolor":"rgb(232,232,232)","linecolor":"rgb(36,36,36)","showgrid":false,"showline":true,"ticks":"outside","title":{"standoff":15},"zeroline":false,"zerolinecolor":"rgb(36,36,36)"}}},"xaxis":{"anchor":"y","domain":[0.0,0.49500000000000005],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e1\u003c\u002fsub\u003e"},"range":[-4,4],"constrain":"domain"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":"\u003ci\u003ex\u003c\u002fi\u003e\u003csub\u003e2\u003c\u002fsub\u003e"},"range":[-3.5,3.5],"scaleanchor":"x","scaleratio":1,"constrain":"domain"},"xaxis2":{"anchor":"y2","domain":[0.5950000000000001,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":""}},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"fixedrange":true,"mirror":true,"showline":true,"ticks":"outside","showgrid":true,"gridcolor":"#ececec","zeroline":false,"title":{"text":""}},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Classifier","x":0.24750000000000003,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Width","x":0.7975000000000001,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"margin":{"l":70,"r":20,"t":190,"b":94},"font":{"family":"Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif","size":13},"legend":{"x":0.99,"xanchor":"right","y":0.99,"yanchor":"top","bgcolor":"rgba(255, 255, 255, 0.85)"},"width":980,"height":640,"showlegend":false,"hovermode":false},                        {"displayModeBar": false, "responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById("svm-margins");
+var CFG = {"noise": [[0.222, 0.937], [-1.108, 1.046], [-0.029, -0.496], [-0.498, -0.671], [-0.139, 0.517], [0.362, 0.396], [-1.051, -0.974], [0.963, 0.601], [1.354, 0.75], [-0.635, 0.797], [0.39, 0.133], [-0.508, 0.002], [-0.091, 0.553], [0.077, 0.983], [-0.48, 0.292], [0.309, -0.536], [-0.732, 0.628], [0.321, -0.101], [0.245, -0.419], [0.148, -0.375]], "y": [1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0], "play": [{"min": -30, "max": 120, "step": 1, "start": 10}, {"min": -2, "max": 2, "step": 0.05, "start": 0}], "views": [{"titles": ["Classifier, for the chosen <b>w</b> and <i>b</i>", "Widest margin for each direction of <b>w</b>"], "x": "Direction of <b>w</b>", "xrange": [-30, 120], "ticks": [-30, 0, 30, 60, 90, 120], "labels": ["−30°", "0°", "30°", "60°", "90°", "120°"], "footer": "Solid: the boundary. Dashed: the margin hyperplanes, through the closest points (circled), with the width between them in green. Where the curve stops, the direction does not separate the classes."}, {"titles": ["Soft-margin SVM, for the chosen <i>C</i>", "<span style=\"color: #2ca02c\">½‖<b>w</b>‖<sub>2</sub><sup>2</sup></span> and the total slack <span style=\"color: #d62728\">Σ<sub><i>i</i></sub> <i>ξ<sub>i</sub></i></span>"], "x": "Cost <i>C</i> of the slacks", "xrange": [-2, 2], "ticks": [-2, -1, 0, 1, 2], "labels": ["0.01", "0.1", "1", "10", "100"], "footer": "Red: the slacks, from each violating example to the margin hyperplane of its class. Circles: 0 &lt; <i>α<sub>i</sub></i> &lt; <i>C</i>. Crosses: <i>α<sub>i</sub></i> = <i>C</i>. A wide margin means a small ‖<b>w</b>‖."}], "tol": 1e-09, "maxSteps": 100000, "sliders": ["distance", "shift", "k"]}, DEFAULTS = {"view": 0, "distance": 3, "shift": 0, "k": 10};
+var state = {}, timer = null;
+
+var style = document.createElement("style");
+style.textContent = "\n.anim-header, .anim-footer {position: absolute; z-index: 10; left: 0;\n  width: 980px; box-sizing: border-box; padding: 0 20px;\n  font-family: Latin Modern Sans, CMU Sans Serif, Helvetica Neue, Arial, sans-serif; font-size: 13px; color: #242424; line-height: 1.35;}\n.anim-header {top: 10px; display: flex; flex-direction: column; gap: 8px;}\n.anim-header h1 {margin: 0; font-size: 21px; font-weight: normal;}\n.anim-row {display: flex; align-items: center; gap: 20px; white-space: nowrap;}\n.anim-row label {display: flex; align-items: center; gap: 8px;}\n.anim-row select {height: 26px; padding: 0 8px; font: inherit;\n  border: 1px solid #b8b8b8; border-radius: 6px; background: white; cursor: pointer;}\n.anim-row input[type=range] {width: 120px; margin: 0; accent-color: #1f77b4;\n  cursor: pointer;}\n.anim-row input[type=range].k {width: 220px;}\n.anim-row input[type=checkbox] {accent-color: #1f77b4; cursor: pointer;}\n.anim-row output {min-width: 36px;}\n.anim-btn {flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;\n  padding: 0; display: flex; align-items: center; justify-content: center;\n  background: #1f77b4; color: white; font-family: sans-serif; font-size: 13px;\n  cursor: pointer; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);}\n.anim-btn:hover {filter: brightness(0.88);}\n.anim-readout {display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px;}\n.anim-regime {padding: 1px 8px; border-radius: 4px;}\n.anim-regime.ok {background: #e6f4e6;}\n.anim-regime.warn {background: #fdf1dc;}\n.anim-regime.bad {background: #fbe3e3;}\n.anim-regime.info {background: #e8f1f8;}\n.anim-footer {bottom: 10px; text-align: center; font-size: 12px; color: #6b6b6b;}\n.anim-header sub, .anim-header sup, .anim-footer sub, .anim-footer sup {line-height: 0;}\n";
+document.head.appendChild(style);
+gd.style.position = "relative";
+var header = document.createElement("div");
+header.className = "anim-header";
+header.innerHTML = "<h1>Hard and soft margins of the SVM</h1><div class=\"anim-row\"><label><span>View</span> <select class=\"view\"><option value=\"0\">Hard margin</option><option value=\"1\">Soft margin</option></select></label><span class=\"in-hard\">Minimize ½‖<b>w</b>‖<sub>2</sub><sup>2</sup>, subject to <i>y<sub>i</sub></i>(<b>w</b><sup>T</sup><b>x</b><sub><i>i</i></sub> + <i>b</i>) ≥ 1</span><span class=\"in-soft\">Minimize ½‖<b>w</b>‖<sub>2</sub><sup>2</sup> + <i>C</i> Σ<sub><i>i</i></sub> <i>ξ<sub>i</sub></i>, subject to <i>y<sub>i</sub></i>(<b>w</b><sup>T</sup><b>x</b><sub><i>i</i></sub> + <i>b</i>) ≥ 1 − <i>ξ<sub>i</sub></i> and <i>ξ<sub>i</sub></i> ≥ 0</span></div><div class=\"anim-row\"><label><span>Distance between the classes</span> <input type=\"range\" class=\"distance\" min=\"1\" max=\"4\" step=\"0.1\"><output class=\"distance-out\"></output></label><label class=\"in-hard\"><span>Shift of the boundary</span> <input type=\"range\" class=\"shift\" min=\"-0.5\" max=\"0.5\" step=\"0.05\"><output class=\"shift-out\"></output></label></div><div class=\"anim-row\"><label><span><span class=\"in-hard\">Direction of <b>w</b></span><span class=\"in-soft\">Cost <i>C</i></span></span> <input type=\"range\" class=\"k\" min=\"-30\" max=\"120\" step=\"1\"><output class=\"k-out\"></output></label><button type=\"button\" class=\"anim-btn play\" title=\"Play\" aria-label=\"Play\">▶</button><button type=\"button\" class=\"anim-btn reset\" title=\"Default parameters\" aria-label=\"Default parameters\">↺</button></div><div class=\"anim-readout\" aria-live=\"polite\"></div>";
+gd.appendChild(header);
+var footer = document.createElement("div");
+footer.className = "anim-footer";
+footer.innerHTML = "Solid: the boundary. Dashed: the margin hyperplanes, through the closest points (circled), with the width between them in green. Where the curve stops, the direction does not separate the classes.";
+gd.appendChild(footer);
+var $ = function (c) { return header.querySelector("." + c); };
+var play = $("play"), readout = $("anim-readout");
+
+// A number with d decimals, a minus sign, and no "-0"
+function fmt(v, d) {
+  var s = v.toFixed(d);
+  if (Number(s) === 0) { s = (0).toFixed(d); }
+  return s.replace("-", "−");
+}
+// A small positive number, as 1.2 × 10^−5
+function sci(v) {
+  if (v === 0) { return "0"; }
+  if (v >= 0.01 && v < 1000) { return fmt(v, v < 1 ? 3 : 2); }
+  var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+  if (Number(m.toFixed(1)) >= 10) { m /= 10; e += 1; }
+  return m.toFixed(1) + " × 10<sup>" + fmt(e, 0) + "</sup>";
+}
+function range(n) { var r = []; for (var j = 0; j <= n; j++) { r.push(j); } return r; }
+// Values to draw on a log scale: null below the floor, or after an overflow
+function positive(values, floor) {
+  return values.map(function (v) { return v > floor && isFinite(v) ? v : null; });
+}
+function span(html) { return "<span>" + html + "</span>"; }
+// A sentence on a colored background: "ok", "info", "warn", or "bad"
+function regime(kind, html) {
+  return "<span class='anim-regime " + kind + "'>" + html + "</span>";
+}
+// How the value of a control is written; a page can add its own
+var show = {};
+
+var Y = CFG.y, N = Y.length, X, best, runs, curve;
+style.textContent += ".view-hard .in-soft, .view-soft .in-hard {display: none;}";
+var shown = null;
+if (location.hash === "#soft") { DEFAULTS.view = 1; }
+// C on a log slider, with two digits
+function cost(k) { return Math.pow(10, k); }
+show.k = function (v) {
+  return shown === 1 ? String(Number(cost(v).toPrecision(2))) : fmt(v, 0) + "°";
+};
+show.distance = function (v) { return fmt(v, 1); };
+show.shift = function (v) { return fmt(v, 2); };
+// After a change of view: the play slider, the axes, the texts
+function setView() {
+  if (state.view === shown) { return; }
+  stop();
+  shown = state.view;
+  var slider = CFG.play[shown], view = CFG.views[shown];
+  K.min = slider.min;
+  K.max = slider.max;
+  K.step = slider.step;
+  ["min", "max", "step"].forEach(function (name) { $("k")[name] = String(slider[name]); });
+  state.k = slider.start;
+  $("k").value = String(state.k);
+  // The reset button stays in the view
+  DEFAULTS.view = shown;
+  DEFAULTS.k = slider.start;
+  header.className = "anim-header " + (shown === 1 ? "view-soft" : "view-hard");
+  footer.innerHTML = view.footer;
+  Plotly.relayout(gd, {
+    "annotations[0].text": view.titles[0], "annotations[1].text": view.titles[1],
+    "xaxis2.title.text": view.x, "xaxis2.range": view.xrange,
+    "xaxis2.tickmode": "array", "xaxis2.tickvals": view.ticks, "xaxis2.ticktext": view.labels
+  });
+}
+function along(u, i) { return u[0] * X[i][0] + u[1] * X[i][1]; }
+// The gap between the classes along the unit vector u, and its middle
+function gapAlong(u) {
+  var low = -Infinity, high = Infinity;
+  for (var i = 0; i < N; i++) {
+    var s = along(u, i);
+    if (Y[i] > 0) { high = Math.min(high, s); } else { low = Math.max(low, s); }
+  }
+  return {width: high - low, middle: (high + low) / 2};
+}
+function unit(degrees) {
+  var a = degrees * Math.PI / 180;
+  return [Math.cos(a), Math.sin(a)];
+}
+// The direction with the widest gap: between two points of different classes,
+// or orthogonal to the line of two points of one class
+function solveHard() {
+  var top = {width: -Infinity};
+  for (var i = 0; i < N; i++) {
+    for (var j = 0; j < N; j++) {
+      if (i === j) { continue; }
+      var d = [X[i][0] - X[j][0], X[i][1] - X[j][1]];
+      if (Y[i] === Y[j]) { d = [-d[1], d[0]]; }
+      var n = Math.hypot(d[0], d[1]), u = [d[0] / n, d[1] / n], g = gapAlong(u);
+      if (g.width > top.width) { top = {width: g.width, u: u}; }
+    }
+  }
+  top.angle = Math.atan2(top.u[1], top.u[0]) * 180 / Math.PI;
+  return top;
+}
+// The soft-margin dual: the pair of multipliers that violates the optimality
+// conditions most, until none does
+function solveSoft(C, start) {
+  var alpha = start.slice(), w = [0, 0], i, j, a, F, b = 0;
+  for (i = 0; i < N; i++) { w[0] += alpha[i] * Y[i] * X[i][0]; w[1] += alpha[i] * Y[i] * X[i][1]; }
+  for (var step = 0; step < CFG.maxSteps; step++) {
+    F = X.map(function (x, n) { return Y[n] - w[0] * x[0] - w[1] * x[1]; });
+    i = j = -1;
+    for (a = 0; a < N; a++) {
+      var plus = Y[a] > 0;
+      if ((plus ? alpha[a] < C : alpha[a] > 0) && (i < 0 || F[a] > F[i])) { i = a; }
+      if ((plus ? alpha[a] > 0 : alpha[a] < C) && (j < 0 || F[a] < F[j])) { j = a; }
+    }
+    b = (F[i] + F[j]) / 2;
+    if (F[i] - F[j] < CFG.tol) { break; }
+    var d = [X[i][0] - X[j][0], X[i][1] - X[j][1]];
+    var roomI = Y[i] > 0 ? C - alpha[i] : alpha[i], roomJ = Y[j] > 0 ? alpha[j] : C - alpha[j];
+    var t = Math.min((F[i] - F[j]) / (d[0] * d[0] + d[1] * d[1]), roomI, roomJ);
+    alpha[i] = t === roomI ? (Y[i] > 0 ? C : 0) : alpha[i] + Y[i] * t;
+    alpha[j] = t === roomJ ? (Y[j] > 0 ? 0 : C) : alpha[j] - Y[j] * t;
+    w = [w[0] + t * d[0], w[1] + t * d[1]];
+  }
+  var xi = X.map(function (x, n) {
+    return Math.max(0, 1 - Y[n] * (w[0] * x[0] + w[1] * x[1] + b));
+  });
+  return {C: C, alpha: alpha, w: w, b: b, xi: xi, half: (w[0] * w[0] + w[1] * w[1]) / 2,
+    slack: xi.reduce(function (s, v) { return s + v; }, 0)};
+}
+function compute() {
+  setView();
+  var shift = state.distance / 2 * Math.SQRT1_2;
+  X = CFG.noise.map(function (p, i) { return [p[0] + Y[i] * shift, p[1] + Y[i] * shift]; });
+  best = solveHard();
+  var side = function (sign, j) {
+    return X.filter(function (x, i) { return Y[i] === sign; }).map(function (x) { return x[j]; });
+  };
+  Plotly.restyle(gd, {x: [side(1, 0), side(-1, 0)], y: [side(1, 1), side(-1, 1)]}, [4, 5]);
+  var slider = CFG.play[shown], top;
+  if (shown === 1) {
+    var alpha = Y.map(function () { return 0; });
+    runs = range(Math.round((slider.max - slider.min) / slider.step)).map(function (j) {
+      var run = solveSoft(cost(slider.min + j * slider.step), alpha);
+      alpha = run.alpha;
+      return run;
+    });
+    top = Math.max(runs[0].slack, runs[runs.length - 1].half);
+  } else {
+    var angles = range(slider.max - slider.min).map(function (j) { return slider.min + j; });
+    if (best.width > 0) { angles.push(best.angle); }
+    angles.sort(function (a, b) { return a - b; });
+    curve = [angles, angles.map(function (a) {
+      var width = gapAlong(unit(a)).width;
+      return width > 0 ? width : null;
+    })];
+    top = Math.max(best.width, 0.5);
+  }
+  Plotly.relayout(gd, {"yaxis2.range": [0, 1.12 * top]});
+}
+// The line wᵀx + b = v, long enough for the panel
+function level(w, b, v) {
+  var n2 = w[0] * w[0] + w[1] * w[1], s = (v - b) / n2, r = 14 / Math.sqrt(n2);
+  return [[s * w[0] - r * w[1], s * w[0] + r * w[1], null],
+          [s * w[1] + r * w[0], s * w[1] - r * w[0], null]];
+}
+// The boundary, its margin hyperplanes, and the width between them, drawn
+// on the side of the points
+function classifier(w, b, withMargins) {
+  var n2 = w[0] * w[0] + w[1] * w[1], n = Math.sqrt(n2), mid = level(w, b, 0);
+  if (!withMargins) { return {x: [[], mid[0], []], y: [[], mid[1], []]}; }
+  var up = level(w, b, 1), down = level(w, b, -1);
+  var p = [-b * w[0] / n2 - 2.4 * w[1] / n, -b * w[1] / n2 + 2.4 * w[0] / n];
+  var q = [w[0] / n2, w[1] / n2];
+  // Two arrows, from the boundary to each hyperplane
+  return {
+    x: [down[0].concat(up[0]), mid[0], [p[0], p[0] + q[0], null, p[0], p[0] - q[0]]],
+    y: [down[1].concat(up[1]), mid[1], [p[1], p[1] + q[1], null, p[1], p[1] - q[1]]]
+  };
+}
+function column(list, j) { return list.map(function (i) { return X[i][j]; }); }
+function which(test) { return range(N - 1).filter(test); }
+function pair(w) { return "(" + fmt(w[0], 2) + ", " + fmt(w[1], 2) + ")"; }
+// The angle of the slider, moved to the best direction when it is the nearest
+function angle() {
+  return best.width > 0 && Math.abs(state.k - best.angle) <= 0.5 ? best.angle : state.k;
+}
+function redrawHard() {
+  var a = angle(), u = unit(a), g = gapAlong(u), c = g.middle + state.shift;
+  var half = g.width / 2 - Math.abs(state.shift), valid = half > 1e-9;
+  var w = valid ? [u[0] / half, u[1] / half] : u, b = valid ? -c / half : -c;
+  var lines = classifier(w, b, valid);
+  var closest = valid ? which(function (i) {
+    return Y[i] * (along(w, i) + b) < 1 + 1e-6;
+  }) : [];
+  var here = valid ? [[a], [2 * half]] : [[], []];
+  Plotly.restyle(gd, {
+    x: lines.x.concat([[], column(closest, 0), [], curve[0], here[0], [], []]),
+    y: lines.y.concat([[], column(closest, 1), [], curve[1], here[1], [], []])
+  }, [0, 1, 2, 3, 6, 7, 8, 9, 10, 11]);
+  var solved = valid && a === best.angle && state.shift === 0;
+  readout.innerHTML = (valid
+    ? span("<b>w</b> = " + pair(w)) + span("<i>b</i> = " + fmt(b, 2)) +
+      span("Width 2/‖<b>w</b>‖<sub>2</sub> = " + fmt(2 * half, 2))
+    : "") +
+    (best.width <= 0
+      ? regime("bad", "The classes overlap: no <b>w</b> and <i>b</i> satisfy the constraints.")
+      : solved ? regime("ok", "The widest margin: this is the hard-margin SVM, with " +
+          closest.length + " support vectors.")
+      : !valid ? regime("warn", "This hyperplane does not separate the classes.")
+      : regime("info", "The constraints hold, but the margin can be wider: up to " +
+          fmt(best.width, 2) + "."));
+}
+function redrawSoft() {
+  var slider = CFG.play[1], s = runs[Math.round((state.k - slider.min) / slider.step)];
+  var lines = classifier(s.w, s.b, true), n2 = 2 * s.half, slack = [[], []];
+  // A slack: from the point to the margin hyperplane of its class
+  var violate = which(function (i) { return s.xi[i] > 1e-6; });
+  violate.forEach(function (i) {
+    [0, 1].forEach(function (j) {
+      slack[j].push(X[i][j], X[i][j] + Y[i] * s.xi[i] * s.w[j] / n2, null);
+    });
+  });
+  var free = which(function (i) { return s.alpha[i] > 0 && s.alpha[i] < s.C; });
+  var bound = which(function (i) { return s.alpha[i] === s.C; });
+  var ks = runs.map(function (r, j) { return slider.min + j * slider.step; });
+  var get = function (name) { return runs.map(function (r) { return r[name]; }); };
+  Plotly.restyle(gd, {
+    x: lines.x.concat([slack[0], column(free, 0), column(bound, 0), ks, [state.k], ks, [state.k]]),
+    y: lines.y.concat([slack[1], column(free, 1), column(bound, 1), get("half"), [s.half],
+      get("slack"), [s.slack]])
+  }, [0, 1, 2, 3, 6, 7, 8, 9, 10, 11]);
+  var wrong = s.xi.filter(function (v) { return v > 1; }).length;
+  var count = function (n, one, many) { return n + " " + (n === 1 ? one : many); };
+  readout.innerHTML = span("<b>w</b> = " + pair(s.w)) + span("<i>b</i> = " + fmt(s.b, 2)) +
+    span("Width 2/‖<b>w</b>‖<sub>2</sub> = " + fmt(2 / Math.sqrt(n2), 2)) +
+    span("Total slack: " + fmt(s.slack, 2)) +
+    (violate.length === 0
+      ? regime("ok", "No slack: this is the hard-margin SVM.")
+      : regime("info", count(violate.length, "example violates", "examples violate") +
+          " the margin, " + (wrong ? wrong + " misclassified." : "none misclassified.")));
+}
+function redraw() { if (shown === 1) { redrawSoft(); } else { redrawHard(); } }
+// Play stops at the widest margin
+function done() {
+  return shown === 0 && best.width > 0 && state.k >= best.angle - 0.5;
+}
+
+var names = Object.keys(DEFAULTS), K = {"min": -30, "max": 120, "step": 1, "start": 10, "ms": 90};
+function outputs() {
+  names.forEach(function (name) {
+    // Only the sliders show their value
+    if (CFG.sliders.indexOf(name) < 0) { return; }
+    var text = name in show ? show[name](state[name]) : String(state[name]);
+    $(name + "-out").innerHTML = text.replace("-", "−");
+  });
+}
+function update(name) {
+  if (name !== "k") { compute(); }
+  redraw();
+  outputs();
+}
+function setAll(values) {
+  names.forEach(function (name) {
+    state[name] = values[name];
+    if (typeof values[name] === "boolean") { $(name).checked = values[name]; }
+    else { $(name).value = String(values[name]); }
+  });
+  compute();
+  redraw();
+  outputs();
+}
+function stop() {
+  if (timer !== null) { clearInterval(timer); timer = null; }
+  play.textContent = "▶";
+  play.title = "Play";
+}
+function ended() {
+  return state.k >= K.max - 1e-9 || (typeof done === "function" && done());
+}
+function setK(k) {
+  state.k = k;
+  $("k").value = String(k);
+  update("k");
+}
+play.addEventListener("click", function () {
+  if (timer !== null) { stop(); return; }
+  if (ended()) { setK(K.min); }
+  play.textContent = "❚❚";
+  play.title = "Pause";
+  timer = setInterval(function () {
+    // Rounded, so that the steps do not accumulate errors
+    setK(Math.min(K.max, Math.round((state.k + K.step) * 1e6) / 1e6));
+    if (ended()) { stop(); }
+  }, K.ms);
+});
+names.forEach(function (name) {
+  var box = typeof DEFAULTS[name] === "boolean";
+  var read = function () {
+    if (name === "k") { stop(); }
+    state[name] = box ? $(name).checked : Number($(name).value);
+    update(name);
+  };
+  $(name).addEventListener("input", read);
+  $(name).addEventListener("change", read);
+});
+$("reset").addEventListener("click", function () { stop(); setAll(DEFAULTS); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === " " && e.target.tagName !== "SELECT" && e.target.tagName !== "BUTTON") {
+    e.preventDefault();
+    play.click();
+  }
+});
+
+// Fit to the window: the page scaled by a CSS transform, centered
+var box = gd.parentNode;
+document.body.style.margin = "0";
+box.style.overflow = "hidden";
+box.style.margin = "8px auto";
+gd.style.transformOrigin = "0 0";
+function fit() {
+  var s = Math.min((window.innerWidth - 2 * 8) / 980,
+                   (window.innerHeight - 2 * 8) / 640, 1.5);
+  gd.style.transform = "scale(" + s + ")";
+  box.style.width = 980 * s + "px";
+  box.style.height = 640 * s + "px";
+}
+window.addEventListener("resize", fit);
+fit();
+setAll(DEFAULTS);
+
+                        })                };            </script>        </div>
+</body>
+</html>

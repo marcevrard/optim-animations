@@ -32,10 +32,11 @@ They are also listed [by module of the course](https://marcevrard.github.io/opti
 
 ### Section 4: Linear models
 
-- **[Separating hyperplane theorem](https://marcevrard.github.io/optim-animations/linear/separating-hyperplane/separating-hyperplane.html)**
+- **[Hard and soft margins of the SVM](https://marcevrard.github.io/optim-animations/linear/svm-margins/svm-margins.html)**
 
-  A hyperplane separates two disjoint convex sets.
-  It can fail to exist when one of them is not convex.
+  Turn $w$ to find the separating hyperplane with the widest margin.
+  When the classes overlap, no hyperplane separates them.
+  A second view (add `#soft` to the URL) allows slacks, at a cost $C$: as $C$ grows, the margin narrows and the total slack decreases.
 
 ### Section 6: Sparsity and the LASSO
 
@@ -46,6 +47,12 @@ They are also listed [by module of the course](https://marcevrard.github.io/opti
   A second view (add `#soft` to the URL) shows the problem with one weight: its objective, and soft-thresholding.
 
 ### Section 7: Constraints, duality, and the SVM
+
+- **[Design a cone and its normal cone](https://marcevrard.github.io/optim-animations/duality/cone-design/cone-design.html)**
+
+  A cone $S = \lbrace x \mid f(x) \le 0 \rbrace$ given by its formula: linear inequalities, generators, a norm, a quadratic form, or positive semidefinite matrices of size 2.
+  Edit its matrix to see the cone, the level sets of $f$, and the normal cone at the vertex.
+  The closest point of $S$ to $z$ is the vertex when $z$ is in the normal cone.
 
 - **[Weak and strong duality](https://marcevrard.github.io/optim-animations/duality/dual-function/dual-function.html)**
 
@@ -95,6 +102,7 @@ modules.html                        the same animations, by module of the course
 plotly.min.js                       Plotly library shared by all pages
 <section>/<animation>/<page>.html   one folder per animation
 module<N>/                          redirects from the first addresses of the pages
+                                    (linear/separating-hyperplane/ is one too)
 ```
 
 ## How the pages are made
