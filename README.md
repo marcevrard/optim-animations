@@ -43,6 +43,7 @@ They are also listed [by module of the course](https://marcevrard.github.io/opti
 
   Least squares over an $\ell_1$ ball (LASSO) and over an $\ell_2$ ball (ridge regression), whose radius grows.
   The LASSO solution follows an axis, with a weight exactly at zero, and the ridge solution does not.
+  A second view (add `#soft` to the URL) shows the problem with one weight: its objective, and soft-thresholding.
 
 ### Section 7: Constraints, duality, and the SVM
 
